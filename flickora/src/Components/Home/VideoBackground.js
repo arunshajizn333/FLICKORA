@@ -82,6 +82,7 @@ const VideoBackground = ({ movieId, backdropPath, title }) => {
           mute: 1,
           controls: 0,
           rel: 0,
+          cc_load_policy: 0,
           iv_load_policy: 3,
           modestbranding: 1,
           playsinline: 1,
@@ -92,12 +93,24 @@ const VideoBackground = ({ movieId, backdropPath, title }) => {
         events: {
           onReady: (event) => {
             if (isCancelled) return;
+            try {
+              event.target.unloadModule("captions");
+              event.target.unloadModule("cc");
+            } catch {
+              // Ignore if captions module is not loaded
+            }
             event.target.mute();
             event.target.playVideo();
           },
           onStateChange: (event) => {
             if (isCancelled) return;
             if (event.data === YT.PlayerState.PLAYING) {
+              try {
+                event.target.unloadModule("captions");
+                event.target.unloadModule("cc");
+              } catch {
+                // Ignore if captions module is not loaded
+              }
               if (!revealTimeoutRef.current) {
                 revealTimeoutRef.current = setTimeout(() => {
                   if (!isCancelled) setIsVideoReady(true);
