@@ -176,7 +176,7 @@ const SigninupPage = () => {
       <div className="absolute inset-0 bg-radial from-neutral-900/40 via-transparent to-[#0d0d12] pointer-events-none" />
 
       {/* Focused Authentication Card */}
-      <div className="relative z-10 w-full max-w-[420px] bg-[#15151b] border border-neutral-800/80 rounded-2xl p-7 sm:p-9 shadow-2xl">
+      <div className="relative z-10 w-full max-w-[420px] bg-[#15151b] border border-neutral-800/80 rounded-2xl p-5 sm:p-8 shadow-2xl">
         {/* Header Title & Subtitle */}
         <div className="mb-7">
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">

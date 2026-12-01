@@ -13,7 +13,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
   return (
-    <div className="relative z-10 flex flex-col justify-center h-full px-12 sm:px-14 md:px-16 bg-gradient-to-r from-[#090914]/95 via-[#090914]/70 via-45% to-transparent max-w-full select-none">
+    <div className="relative z-10 flex flex-col justify-center h-full px-11 sm:px-14 md:px-16 py-8 sm:py-6 bg-gradient-to-r from-[#090914]/95 via-[#090914]/75 via-55% sm:via-45% to-transparent max-w-full select-none">
       <div className="max-w-md lg:max-w-lg">
         {/* Featured Movie Badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 border border-white/15 backdrop-blur-md text-[11px] sm:text-xs font-medium text-gray-200 mb-3">
@@ -68,10 +68,10 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 mt-5">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-4 sm:mt-5">
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-gradient-to-r from-[#8b5cf6] to-[#7c3aed] hover:from-[#9d74f7] hover:to-[#8b5cf6] text-white font-semibold px-5 py-2.5 rounded-xl text-xs sm:text-sm active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(124,58,237,0.45)] cursor-pointer select-none"
+            className="group flex items-center justify-center gap-2 bg-gradient-to-r from-[#8b5cf6] to-[#7c3aed] hover:from-[#9d74f7] hover:to-[#8b5cf6] text-white font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(124,58,237,0.45)] cursor-pointer select-none"
           >
             <svg
               className="w-3.5 h-3.5 fill-current transition-transform group-hover:scale-110"
@@ -84,7 +84,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
 
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-black/45 hover:bg-black/65 text-white font-medium px-5 py-2.5 rounded-xl text-xs sm:text-sm backdrop-blur-md border border-white/20 active:scale-95 transition-all duration-200 cursor-pointer select-none"
+            className="group flex items-center justify-center gap-2 bg-black/45 hover:bg-black/65 text-white font-medium px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm backdrop-blur-md border border-white/20 active:scale-95 transition-all duration-200 cursor-pointer select-none"
           >
             <svg
               className="w-4 h-4 transition-transform group-hover:scale-110"

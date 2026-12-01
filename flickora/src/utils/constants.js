@@ -1,5 +1,7 @@
 export const TMDB_API_TOKEN = process.env.REACT_APP_TMDP_APITOKEN;
 export const TMDB_API_KEY = process.env.REACT_APP_TMDB_API_KEY;
+export const OPENAI_API_KEY = process.env.REACT_APP_OPENAI_APIKEY;
+
 
 export const TMDB_API_OPTIONS = {
   method: 'GET',
@@ -8,6 +10,8 @@ export const TMDB_API_OPTIONS = {
     Authorization: `Bearer ${TMDB_API_TOKEN}`
   }
 };
+
+
 
 export const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 export const TMDB_IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";

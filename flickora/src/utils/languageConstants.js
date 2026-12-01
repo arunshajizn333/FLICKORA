@@ -36,6 +36,20 @@ const lang = {
         "Something uplifting",
       ],
     },
+    aiPage: {
+      eyebrow: "FLICKORA • FILM CURATOR",
+      title: "What do you feel like watching tonight?",
+      description:
+        "Type a mood, an era, a director's style, or two genres you want mixed together.",
+      buttonLabel: "Find Films",
+      allResults: "All",
+      recommendations: [
+        "Slow-burn thrillers set in one room",
+        "90s Malayalam & Hindi cult classics",
+        "Films like Memories of Murder",
+        "Under 100 minutes for late night",
+      ],
+    },
     footer: {
       discoverTitle: "Discover",
       trendingMovies: "Trending Movies",
@@ -115,6 +129,20 @@ const lang = {
         "मन को सुकून देने वाली फ़िल्म",
       ],
     },
+    aiPage: {
+      eyebrow: "FLICKORA • फ़िल्म क्यूरेटर",
+      title: "आज रात किस तरह की फ़िल्म देखने का मन है?",
+      description:
+        "कोई मूड, दशक, डायरेक्टर का अंदाज़ या दो जॉनर का मेल लिखें—और उससे जुड़ी फ़िल्में देखें।",
+      buttonLabel: "फ़िल्में खोजें",
+      allResults: "सभी",
+      recommendations: [
+        "एक ही कमरे में सेट सस्पेंस थ्रिलर",
+        "90 के दशक की हिंदी और मलयालम कल्ट फ़िल्में",
+        "Memories of Murder जैसी फ़िल्में",
+        "देर रात के लिए 100 मिनट से कम की फ़िल्में",
+      ],
+    },
     footer: {
       discoverTitle: "खोजें",
       trendingMovies: "ट्रेंडिंग फ़िल्में",
@@ -192,6 +220,20 @@ const lang = {
         "Inception സ്റ്റൈൽ സിനിമകൾ",
         "മികച്ച സസ്പെൻസ് ത്രില്ലർ",
         "മനസ്സിന് സന്തോഷം തരുന്ന സിനിമ",
+      ],
+    },
+    aiPage: {
+      eyebrow: "FLICKORA • ഫിലിം ക്യുറേറ്റർ",
+      title: "ഇന്ന് രാത്രി ഏത് തരം സിനിമയാണ് കാണേണ്ടത്?",
+      description:
+        "ഒരു മൂഡോ കാലഘട്ടമോ സംവിധായകന്റെ ശൈലിയോ രണ്ട് വിഭാഗങ്ങളുടെ മിക്സോ ഇവിടെ എഴുതൂ.",
+      buttonLabel: "സിനിമകൾ തേടൂ",
+      allResults: "എല്ലാം",
+      recommendations: [
+        "ഒരു മുറിയിൽ നടക്കുന്ന ത്രില്ലറുകൾ",
+        "90-കളിലെ മലയാളം, ഹിന്ദി ക്ലാസിക്കുകൾ",
+        "Memories of Murder പോലുള്ള സിനിമകൾ",
+        "രാത്രി കാണാൻ 100 മിനിറ്റിൽ താഴെയുള്ളവ",
       ],
     },
     footer: {

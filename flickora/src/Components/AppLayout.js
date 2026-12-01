@@ -33,7 +33,7 @@ const AppLayout = () => {
   }, [dispatch, navigate, location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0b0f] text-neutral-100 antialiased selection:bg-red-950 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#11100f] text-[#ebe6dd] antialiased selection:bg-[#c84b31]/30 selection:text-[#ebe6dd]">
       <Header />
       <main className="flex-grow flex flex-col">
         <Outlet />

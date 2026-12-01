@@ -40,7 +40,7 @@ const MainContainer = () => {
   const activeDot = currentIndex % totalDots;
 
   return (
-    <div className="relative w-full h-full aspect-video min-h-[300px] sm:min-h-0 rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] bg-[#0b0b14]">
+    <div className="relative w-full h-full min-h-[360px] sm:min-h-[380px] lg:min-h-0 lg:aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] bg-[#0b0b14]">
       <VideoBackground
         movieId={id}
         backdropPath={backdrop_path}
@@ -58,7 +58,7 @@ const MainContainer = () => {
         type="button"
         onClick={handlePrev}
         aria-label="Previous movie"
-        className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-sm transition-all cursor-pointer"
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-sm transition-all cursor-pointer"
       >
         <svg
           className="w-4 h-4"
@@ -80,7 +80,7 @@ const MainContainer = () => {
         type="button"
         onClick={handleNext}
         aria-label="Next movie"
-        className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-sm transition-all cursor-pointer"
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-sm transition-all cursor-pointer"
       >
         <svg
           className="w-4 h-4"
