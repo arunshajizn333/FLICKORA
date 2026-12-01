@@ -1,17 +1,14 @@
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { addSearchTerm } from "../../utils/reduxStore/aiSlice";
-
-const RECOMMENDATIONS = [
-  "I'm feeling happy",
-  "Movies like Inception",
-  "A mind-bending thriller",
-  "Something uplifting",
-];
+import lang from "../../utils/languageConstants";
 
 const AIComponent = ({ onSelectPrompt, onOpenChat }) => {
   const [activePrompt, setActivePrompt] = useState(null);
+  const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || "en");
+  const t = lang[pageLanguage] || lang.en;
+  const recommendations = t.ai.recommendations;
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -160,13 +157,12 @@ const AIComponent = ({ onSelectPrompt, onOpenChat }) => {
           </span>
         </h2>
         <p className="mt-1 text-xs sm:text-sm font-medium text-purple-200/75">
-          Your personal movie assistant
+          {t.ai.subtitle}
         </p>
 
         {/* Description */}
         <p className="mt-2.5 text-xs sm:text-[13px] text-gray-400 leading-relaxed max-w-[290px]">
-          Not sure what to watch? Tell me your mood, favourite movie or any idea,
-          and I&apos;ll find the perfect movies for you.
+          {t.ai.description}
         </p>
 
         {/* Primary CTA Button */}
@@ -182,7 +178,7 @@ const AIComponent = ({ onSelectPrompt, onOpenChat }) => {
           >
             <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
           </svg>
-          <span>Chat with Flickora AI</span>
+          <span>{t.ai.chatCta}</span>
           <svg
             className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
             fill="none"
@@ -201,7 +197,7 @@ const AIComponent = ({ onSelectPrompt, onOpenChat }) => {
 
         {/* Suggestion Prompt Pills */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 max-w-[320px]">
-          {RECOMMENDATIONS.map((topic) => {
+          {recommendations.map((topic) => {
             const isSelected = activePrompt === topic;
             return (
               <button

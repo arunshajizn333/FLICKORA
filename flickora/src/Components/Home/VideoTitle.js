@@ -1,9 +1,12 @@
 import React from "react";
 import { useSelector } from "react-redux";
+import lang from "../../utils/languageConstants";
 
 const VideoTitle = ({ title, overview, releaseDate, rating }) => {
   const movieLogo = useSelector((store) => store.movies?.movieLogo);
   const isLogoLoading = useSelector((store) => store.movies?.isLogoLoading);
+  const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || "en");
+  const t = lang[pageLanguage] || lang.en;
 
   const releaseYear = releaseDate ? releaseDate.slice(0, 4) : null;
   const formattedRating =
@@ -20,7 +23,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
           >
             <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
           </svg>
-          <span>Featured Movie</span>
+          <span>{t.home.featuredMovie}</span>
         </div>
 
         {/* Shimmer while logo loads -> Official Movie Logo -> Fallback Title Text */}
@@ -76,7 +79,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
             >
               <path d="M8 5v14l11-7z" />
             </svg>
-            <span>Watch Details</span>
+            <span>{t.home.watchDetails}</span>
           </button>
 
           <button
@@ -96,7 +99,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
                 d="M12 4v16m8-8H4"
               />
             </svg>
-            <span>Add to Watchlist</span>
+            <span>{t.home.addToWatchlist}</span>
           </button>
         </div>
       </div>

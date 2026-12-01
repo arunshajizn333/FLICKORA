@@ -1,26 +1,30 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
+import lang from '../utils/languageConstants';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || 'en');
+  const t = lang[pageLanguage] || lang.en;
 
   const discoverLinks = [
-    { label: 'Trending Movies', href: '/' },
-    { label: 'Top Rated', href: '/' },
-    { label: 'New Releases', href: '/' },
-    { label: 'Genres', href: '/' },
+    { key: 'trending', label: t.footer.trendingMovies, href: '/' },
+    { key: 'topRated', label: t.footer.topRated, href: '/' },
+    { key: 'newReleases', label: t.footer.newReleases, href: '/' },
+    { key: 'genres', label: t.footer.genres, href: '/' },
   ];
 
   const companyLinks = [
-    { label: 'About Us', href: '/' },
-    { label: 'Careers', href: '/' },
-    { label: 'Press', href: '/' },
+    { key: 'about', label: t.footer.aboutUs, href: '/' },
+    { key: 'careers', label: t.footer.careers, href: '/' },
+    { key: 'press', label: t.footer.press, href: '/' },
   ];
 
   const supportLinks = [
-    { label: 'Help Center', href: '/' },
-    { label: 'Contact Us', href: '/' },
-    { label: 'Privacy Policy', href: '/' },
-    { label: 'Terms of Service', href: '/' },
+    { key: 'help', label: t.footer.helpCenter, href: '/' },
+    { key: 'contact', label: t.footer.contactUs, href: '/' },
+    { key: 'privacy', label: t.footer.privacyPolicy, href: '/' },
+    { key: 'terms', label: t.footer.termsOfService, href: '/' },
   ];
 
   return (
@@ -29,11 +33,11 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <h4 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">
-              Discover
+              {t.footer.discoverTitle}
             </h4>
             <ul className="space-y-2 text-xs">
               {discoverLinks.map((item) => (
-                <li key={item.label}>
+                <li key={item.key}>
                   <a
                     href={item.href}
                     className="hover:text-neutral-200 transition-colors"
@@ -47,11 +51,11 @@ const Footer = () => {
 
           <div>
             <h4 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">
-              Company
+              {t.footer.companyTitle}
             </h4>
             <ul className="space-y-2 text-xs">
               {companyLinks.map((item) => (
-                <li key={item.label}>
+                <li key={item.key}>
                   <a
                     href={item.href}
                     className="hover:text-neutral-200 transition-colors"
@@ -65,11 +69,11 @@ const Footer = () => {
 
           <div>
             <h4 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">
-              Support & Legal
+              {t.footer.supportTitle}
             </h4>
             <ul className="space-y-2 text-xs">
               {supportLinks.map((item) => (
-                <li key={item.label}>
+                <li key={item.key}>
                   <a
                     href={item.href}
                     className="hover:text-neutral-200 transition-colors"
@@ -86,10 +90,10 @@ const Footer = () => {
               Flickora AI
             </h4>
             <p className="text-xs text-neutral-500 leading-relaxed mb-4">
-              An intelligent OTT movie discovery and streaming web application.
+              {t.footer.brandDescription}
             </p>
             <p className="text-[11px] text-neutral-600">
-              © {currentYear} Flickora AI. All rights reserved.
+              © {currentYear} Flickora AI. {t.footer.rightsReserved}
             </p>
           </div>
         </div>

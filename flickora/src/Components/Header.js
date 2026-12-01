@@ -1,14 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { signOut } from 'firebase/auth';
 import { auth } from '../utils/firebase';
 import logo from '../assets/Flickora AI Film Ribbon Logo.png';
+import { SUPPORTED_LANGUAGES } from "../utils/constants"
+import { addUserLanguage } from '../utils/reduxStore/userSettings';
+import lang from '../utils/languageConstants';
 
 const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const user = useSelector((store) => store.user);
+  const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || 'en');
+  const t = lang[pageLanguage] || lang.en;
+  const dispatch = useDispatch()
 
   const [activeTab, setActiveTab] = useState('Home');
   const [showDropdown, setShowDropdown] = useState(false);
@@ -30,30 +36,42 @@ const Header = () => {
 
   const navItems = [
     {
-      name: 'Home',
+      id: 'Home',
+      name: t.nav.home,
       path: "/Home"
     },
     {
-      name: 'Explore',
+      id: 'Explore',
+      name: t.nav.explore,
       path: "/Home"
     },
     {
-      name: 'AI Assistant',
+      id: 'AI Assistant',
+      name: t.nav.aiAssistant,
       isAi: true,
       path: "/AiAssistant"
     },
     {
-      name: 'Actors',
+      id: 'Actors',
+      name: t.nav.actors,
       path: "/Home"
     },
     {
-      name: 'My Watchlist',
+      id: 'My Watchlist',
+      name: t.nav.myWatchlist,
       path: "/Home"
     },
   ];
 
+  const handleLanguageSelect = (lang) => {
+    if (lang) {
+      dispatch(addUserLanguage(lang));
+    }
+  };
+
+
   const handleNavitem = (item) => {
-    setActiveTab(item.name)
+    setActiveTab(item.id)
     navigate(item.path)
   }
 
@@ -87,11 +105,11 @@ const Header = () => {
           <div className="mr-10">
             <nav className="hidden md:flex items-center gap-3">
               {navItems.map((item) => {
-                const isActive = activeTab === item.name;
+                const isActive = activeTab === item.id;
 
                 return (
                   <button
-                    key={item.name}
+                    key={item.id}
                     type="button"
                     onClick={() => (
                       handleNavitem(item)
@@ -130,15 +148,31 @@ const Header = () => {
             </svg>
             <input
               type="text"
-              placeholder="Search movies, actors, genres..."
+              placeholder={t.header.searchPlaceholder}
               className="w-56 md:w-72 bg-[#121124] text-xs sm:text-sm text-gray-200 placeholder-gray-500 rounded-full pl-9 pr-4 py-2 border border-gray-800/90 focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/40 transition-all"
             />
           </div>
 
+          {/* Language */}
+          <div>
+            <select
+              className="bg-black text-white text-xs sm:text-sm px-2 py-1.5 rounded-lg border border-gray-800/90 focus:outline-none focus:border-purple-500/60"
+              value={pageLanguage}
+              onChange={(e) => handleLanguageSelect(e.target.value)}
+            >
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <option key={lang.identifier} value={lang.identifier}>
+                  {lang.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+
           {/* Notification Bell */}
           <button
             type="button"
-            aria-label="Notifications"
+            aria-label={t.header.notifications}
             className="relative p-2 rounded-full text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
           >
             <svg
@@ -168,7 +202,7 @@ const Header = () => {
                   user?.photoURL ||
                   "https://avatars.githubusercontent.com/u/154526818?v=4"
                 }
-                alt={user?.displayName || 'User'}
+                alt={user?.displayName || t.header.user}
                 className="w-full h-full object-cover"
               />
             </button>
@@ -178,7 +212,7 @@ const Header = () => {
               <div className="absolute right-0 mt-2 w-48 bg-[#131227] border border-gray-800 rounded-xl shadow-2xl py-2 z-50 text-xs">
                 <div className="px-4 py-2 border-b border-gray-800">
                   <p className="font-semibold text-white truncate">
-                    {user?.displayName || 'User'}
+                    {user?.displayName || t.header.user}
                   </p>
                   <p className="text-gray-400 truncate">{user?.email || ''}</p>
                 </div>
@@ -188,7 +222,7 @@ const Header = () => {
                   onClick={handleSignOut}
                   className="w-full text-left px-4 py-2 text-red-400 hover:bg-white/5 transition-colors"
                 >
-                  Sign Out
+                  {t.header.signOut}
                 </button>
               </div>
             )}

@@ -11,11 +11,14 @@ import {
   browserSessionPersistence,
 } from "firebase/auth";
 import { auth, googleProvider } from "../utils/firebase";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../utils/reduxStore/userSlice";
+import lang from "../utils/languageConstants";
 
 const SigninupPage = () => {
   const dispatch = useDispatch();
+  const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || "en");
+  const t = (lang[pageLanguage] || lang.en).auth;
   const [authMode, setAuthMode] = useState("Sign In"); // "Sign In" | "Sign Up"
   const [errMsg, setErrMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
@@ -177,12 +180,12 @@ const SigninupPage = () => {
         {/* Header Title & Subtitle */}
         <div className="mb-7">
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            {authMode === "Sign Up" ? "Create an account" : "Sign in"}
+            {authMode === "Sign Up" ? t.createAccountTitle : t.signInTitle}
           </h1>
           <p className="text-xs sm:text-sm text-neutral-400 mt-1.5">
             {authMode === "Sign Up"
-              ? "Sign up to start watching and tracking films"
-              : "Welcome back. Enter your credentials to continue"}
+              ? t.signUpSubtitle
+              : t.signInSubtitle}
           </p>
         </div>
 
@@ -235,13 +238,13 @@ const SigninupPage = () => {
                 htmlFor="username"
                 className="block text-xs font-medium text-neutral-300 mb-1.5"
               >
-                Username
+                {t.usernameLabel}
               </label>
               <input
                 id="username"
                 type="text"
                 ref={refName}
-                placeholder="e.g. arunshaji"
+                placeholder={t.usernamePlaceholder}
                 required
                 autoComplete="username"
                 disabled={isLoading}
@@ -256,13 +259,13 @@ const SigninupPage = () => {
               htmlFor="email"
               className="block text-xs font-medium text-neutral-300 mb-1.5"
             >
-              Email address
+              {t.emailLabel}
             </label>
             <input
               id="email"
               type="email"
               ref={refEmail}
-              placeholder="name@example.com"
+              placeholder={t.emailPlaceholder}
               required
               autoComplete="email"
               disabled={isLoading}
@@ -277,7 +280,7 @@ const SigninupPage = () => {
                 htmlFor="password"
                 className="block text-xs font-medium text-neutral-300"
               >
-                Password
+                {t.passwordLabel}
               </label>
               {authMode === "Sign In" && (
                 <button
@@ -286,7 +289,7 @@ const SigninupPage = () => {
                   disabled={isLoading}
                   className="text-xs text-neutral-400 hover:text-red-400 transition-colors cursor-pointer"
                 >
-                  Forgot password?
+                  {t.forgotPassword}
                 </button>
               )}
             </div>
@@ -350,7 +353,7 @@ const SigninupPage = () => {
               htmlFor="remember-me"
               className="text-xs text-neutral-300 select-none cursor-pointer"
             >
-              Remember me on this device
+              {t.rememberMe}
             </label>
           </div>
 
@@ -381,10 +384,10 @@ const SigninupPage = () => {
                     d="M4 12a8 8 0 018-8v8H4z"
                   />
                 </svg>
-                <span>Processing...</span>
+                <span>{t.processing}</span>
               </>
             ) : (
-              <span>{authMode === "Sign Up" ? "Sign Up" : "Sign In"}</span>
+              <span>{authMode === "Sign Up" ? t.signUp : t.signIn}</span>
             )}
           </button>
         </form>
@@ -393,7 +396,7 @@ const SigninupPage = () => {
         <div className="relative flex items-center justify-center my-5">
           <div className="border-t border-neutral-800 w-full" />
           <span className="bg-[#15151b] px-3 text-[11px] uppercase tracking-wider text-neutral-500 font-medium">
-            or
+            {t.or}
           </span>
           <div className="border-t border-neutral-800 w-full" />
         </div>
@@ -423,21 +426,21 @@ const SigninupPage = () => {
               d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
             />
           </svg>
-          <span>Continue with Google</span>
+          <span>{t.continueWithGoogle}</span>
         </button>
 
         {/* Toggle Mode Link */}
         <p className="text-xs text-neutral-400 text-center mt-6">
           {authMode === "Sign Up"
-            ? "Already have an account?"
-            : "New to Flickora?"}{" "}
+            ? t.alreadyHaveAccount
+            : t.newToFlickora}{" "}
           <button
             type="button"
             onClick={toggleAuthMode}
             disabled={isLoading}
             className="text-white hover:underline font-semibold ml-1 cursor-pointer"
           >
-            {authMode === "Sign Up" ? "Sign in now" : "Sign up now"}
+            {authMode === "Sign Up" ? t.signInNow : t.signUpNow}
           </button>
         </p>
       </div>

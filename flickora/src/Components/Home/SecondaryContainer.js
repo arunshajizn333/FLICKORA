@@ -2,15 +2,18 @@ import React from "react";
 import { useSelector } from "react-redux";
 import MovieLists from "./MovieLists";
 import MovieListShimmer from "../shimmers/MovieListShimmer";
+import lang from "../../utils/languageConstants";
 
 const SecondaryContainer = () => {
   const movies = useSelector((store) => store.movies);
+  const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || "en");
+  const t = lang[pageLanguage] || lang.en;
 
   const sections = [
-    { title: "Now Playing Movies", data: movies?.nowPlayingMovies },
-    { title: "Popular Movies", data: movies?.popularMovies },
-    { title: "Top Rated Movies", data: movies?.topRatedMovies },
-    { title: "Upcoming Movies", data: movies?.upcomingMovies },
+    { key: "nowPlaying", title: t.home.nowPlaying, data: movies?.nowPlayingMovies },
+    { key: "popular", title: t.home.popular, data: movies?.popularMovies },
+    { key: "topRated", title: t.home.topRated, data: movies?.topRatedMovies },
+    { key: "upcoming", title: t.home.upcoming, data: movies?.upcomingMovies },
   ];
 
   return (
@@ -18,12 +21,12 @@ const SecondaryContainer = () => {
       {sections.map((section) =>
         section.data ? (
           <MovieLists
-            key={section.title}
+            key={section.key}
             title={section.title}
             movies={section.data}
           />
         ) : (
-          <MovieListShimmer key={section.title} />
+          <MovieListShimmer key={section.key} />
         )
       )}
     </div>
