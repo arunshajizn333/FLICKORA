@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import AppLayout from './AppLayout';
 import SigninupPage from '../pages/SigninupPage';
 import Home from '../pages/Home';
+import AiAssistantPage from './FlickoraGpt/AiAssistantPage';
 
 const appRouter = createBrowserRouter([
     {
@@ -11,6 +12,7 @@ const appRouter = createBrowserRouter([
       children: [
         { path: '/', element: <SigninupPage /> },
         { path: '/Home', element: <Home /> },
+        {path: '/AiAssistant', element: <AiAssistantPage />}
       ],
     },
   ]);

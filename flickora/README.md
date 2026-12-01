@@ -68,3 +68,12 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+
+feat: — adding a new feature (e.g., a new page, component, or capability)  
+fix: — fixing a bug
+refactor: — restructuring code without changing behavior
+style: — formatting, UI/CSS tweaks, or whitespace changes
+chore: — maintenance tasks (updating dependencies, configs, folder cleanup)
+docs: — documentation or comments only

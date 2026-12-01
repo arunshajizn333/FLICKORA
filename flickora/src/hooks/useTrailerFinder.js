@@ -4,6 +4,8 @@ import { TMDB_API_OPTIONS, TMDB_BASE_URL } from "../utils/constants";
 import {
   addMovieLogo,
   addTrailerVideo,
+  cacheMovieLogo,
+  cacheTrailerVideo,
   setIsLogoLoading,
 } from "../utils/reduxStore/moviesSlice.js";
 
@@ -29,29 +31,50 @@ const checkYouTubeAvailability = async (key) => {
 const useTrailerFinder = (movieId) => {
   const dispatch = useDispatch();
   const trailerVideo = useSelector((store) => store.movies?.trailerVideo);
+  const cachedLogo = useSelector((store) =>
+    movieId ? store.movies?.movieLogosById?.[movieId] : undefined
+  );
+  const cachedTrailer = useSelector((store) =>
+    movieId ? store.movies?.trailerVideosById?.[movieId] : undefined
+  );
 
   useEffect(() => {
     if (!movieId) return;
     let isCancelled = false;
 
-    dispatch(setIsLogoLoading(true));
-    dispatch(addMovieLogo(null));
-    dispatch(addTrailerVideo(null));
-
-    // Fetch official movie logo independently so it resolves as fast as possible
+    // Fetch official movie logo only if not already cached in Redux
     const fetchLogo = async () => {
+      if (cachedLogo !== undefined) {
+        dispatch(addMovieLogo(cachedLogo));
+        dispatch(setIsLogoLoading(false));
+        return;
+      }
+
+      dispatch(setIsLogoLoading(true));
+      dispatch(addMovieLogo(null));
+
       try {
         const res = await fetch(
           `${TMDB_BASE_URL}/movie/${movieId}/images?include_image_language=en,null`,
           TMDB_API_OPTIONS
         );
+        if (!res.ok) {
+          if (!isCancelled) {
+            dispatch(addMovieLogo(null));
+            dispatch(cacheMovieLogo({ movieId, logo: null }));
+          }
+          return;
+        }
         const json = await res.json();
         if (isCancelled) return;
 
         const logos = json?.logos || [];
         const englishLogo =
           logos.find((logo) => logo.iso_639_1 === "en") || logos[0];
-        dispatch(addMovieLogo(englishLogo?.file_path || null));
+        const logoPath = englishLogo?.file_path || null;
+
+        dispatch(addMovieLogo(logoPath));
+        dispatch(cacheMovieLogo({ movieId, logo: logoPath }));
       } catch (err) {
         if (!isCancelled) {
           console.error("Failed to fetch movie logo:", err);
@@ -64,13 +87,27 @@ const useTrailerFinder = (movieId) => {
       }
     };
 
-    // Fetch and validate YouTube trailer availability
+    // Fetch and validate YouTube trailer only if not already cached in Redux
     const fetchTrailer = async () => {
+      if (cachedTrailer !== undefined) {
+        dispatch(addTrailerVideo(cachedTrailer));
+        return;
+      }
+
+      dispatch(addTrailerVideo(null));
+
       try {
         const res = await fetch(
           `${TMDB_BASE_URL}/movie/${movieId}/videos`,
           TMDB_API_OPTIONS
         );
+        if (!res.ok) {
+          if (!isCancelled) {
+            dispatch(addTrailerVideo(null));
+            dispatch(cacheTrailerVideo({ movieId, video: null }));
+          }
+          return;
+        }
         const json = await res.json();
         if (isCancelled) return;
 
@@ -101,7 +138,9 @@ const useTrailerFinder = (movieId) => {
         }
 
         // If noembed confirmed one, use it; if noembed was unreachable, let YT.Player try firstUnknown
-        dispatch(addTrailerVideo(validTrailer || firstUnknown || null));
+        const selectedTrailer = validTrailer || firstUnknown || null;
+        dispatch(addTrailerVideo(selectedTrailer));
+        dispatch(cacheTrailerVideo({ movieId, video: selectedTrailer }));
       } catch (err) {
         if (!isCancelled) {
           console.error("Failed to fetch TMDB trailer:", err);
@@ -116,7 +155,7 @@ const useTrailerFinder = (movieId) => {
     return () => {
       isCancelled = true;
     };
-  }, [movieId, dispatch]);
+  }, [movieId, cachedLogo, cachedTrailer, dispatch]);
 
   return trailerVideo;
 };

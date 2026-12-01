@@ -12,6 +12,9 @@ const moviesSlice = createSlice({
         trailerVideo: null,
         movieLogo: null,
         isLogoLoading: true,
+        movieLogosById: {},
+        trailerVideosById: {},
+        movieImagesById: {},
     },
     reducers: {
         addNowPlayingMovies: (state, action) => {
@@ -41,6 +44,18 @@ const moviesSlice = createSlice({
         setIsLogoLoading: (state, action) => {
             state.isLogoLoading = action.payload;
         },
+        cacheMovieLogo: (state, action) => {
+            const { movieId, logo } = action.payload;
+            state.movieLogosById[movieId] = logo;
+        },
+        cacheTrailerVideo: (state, action) => {
+            const { movieId, video } = action.payload;
+            state.trailerVideosById[movieId] = video;
+        },
+        cacheMovieImages: (state, action) => {
+            const { movieId, images } = action.payload;
+            state.movieImagesById[movieId] = images;
+        },
     },
 });
 
@@ -53,7 +68,10 @@ export const {
     setCurrentCarouselIndex,
     addTrailerVideo,
     addMovieLogo,
-    setIsLogoLoading
+    setIsLogoLoading,
+    cacheMovieLogo,
+    cacheTrailerVideo,
+    cacheMovieImages
 } = moviesSlice.actions;
 
 export default moviesSlice.reducer;

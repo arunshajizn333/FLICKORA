@@ -1,16 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { signOut } from 'firebase/auth';
 import { auth } from '../utils/firebase';
 import logo from '../assets/Flickora AI Film Ribbon Logo.png';
 
 const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const user = useSelector((store) => store.user);
 
   const [activeTab, setActiveTab] = useState('Home');
   const [showDropdown, setShowDropdown] = useState(false);
+
+  useEffect(() => {
+    if (location.pathname === '/AiAssistant') {
+      setActiveTab('AI Assistant');
+    } else if (location.pathname === '/Home') {
+      setActiveTab((prev) => (prev === 'AI Assistant' ? 'Home' : prev));
+    }
+  }, [location.pathname]);
+
 
   const handleSignOut = () => {
     signOut(auth).catch((error) => {
@@ -19,22 +29,47 @@ const Header = () => {
   };
 
   const navItems = [
-    { name: 'Home' },
-    { name: 'Explore' },
+    {
+      name: 'Home',
+      path: "/Home"
+    },
+    {
+      name: 'Explore',
+      path: "/Home"
+    },
     {
       name: 'AI Assistant',
       isAi: true,
+      path: "/AiAssistant"
     },
-    { name: 'Actors' },
-    { name: 'My Watchlist' },
+    {
+      name: 'Actors',
+      path: "/Home"
+    },
+    {
+      name: 'My Watchlist',
+      path: "/Home"
+    },
   ];
+
+  const handleNavitem = (item) => {
+    setActiveTab(item.name)
+    navigate(item.path)
+  }
 
   return (
     <header className="w-full bg-[#0a0a16]/95 backdrop-blur-md border-b border-gray-800/40 px-4 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-50">
       {/* Left: Brand Logo */}
       <div className="flex items-center gap-8 w-3/12">
         <div
-          onClick={() => navigate(user ? '/Home' : '/')}
+          onClick={() => {
+            if (user) {
+              setActiveTab('Home');
+              navigate('/Home');
+            } else {
+              navigate('/');
+            }
+          }}
           className="flex items-center cursor-pointer select-none"
         >
           <img
@@ -58,12 +93,13 @@ const Header = () => {
                   <button
                     key={item.name}
                     type="button"
-                    onClick={() => setActiveTab(item.name)}
-                    className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? 'bg-[#1e1b38] text-white shadow-inner border border-purple-500/20'
-                        : 'text-gray-300 hover:text-white hover:bg-white/5'
-                    }`}
+                    onClick={() => (
+                      handleNavitem(item)
+                    )}
+                    className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${isActive
+                      ? 'bg-[#1e1b38] text-white shadow-inner border border-purple-500/20'
+                      : 'text-gray-300 hover:text-white hover:bg-white/5'
+                      }`}
                   >
                     {item.isAi && (
                       <svg

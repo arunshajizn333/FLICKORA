@@ -1,11 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { API_IMG_URL, TMDB_API_OPTIONS } from "../utils/constants";
+import { cacheMovieImages } from "../utils/reduxStore/moviesSlice";
 
 const useFetchImg = (movieId) => {
-  const [images, setImages] = useState(null);
+  const dispatch = useDispatch();
+  const cachedImages = useSelector(
+    (store) => (movieId ? store.movies?.movieImagesById?.[movieId] : null)
+  );
 
   useEffect(() => {
-    if (!movieId) return;
+    if (!movieId || cachedImages !== undefined) return;
     let isCancelled = false;
 
     const getData = async () => {
@@ -17,7 +22,7 @@ const useFetchImg = (movieId) => {
         if (!res.ok) return;
         const json = await res.json();
         if (!isCancelled) {
-          setImages(json);
+          dispatch(cacheMovieImages({ movieId, images: json }));
         }
       } catch (err) {
         if (!isCancelled) {
@@ -31,9 +36,9 @@ const useFetchImg = (movieId) => {
     return () => {
       isCancelled = true;
     };
-  }, [movieId]);
+  }, [movieId, cachedImages, dispatch]);
 
-  return images;
+  return cachedImages ?? null;
 };
 
 export default useFetchImg;

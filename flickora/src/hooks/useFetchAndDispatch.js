@@ -10,21 +10,30 @@ const useFetchAndDispatch = (endpoint, actionCreator, selector) => {
     // Only fetch if data is not already in Redux store (memoization/caching)
     if (cachedData) return;
 
+    let isCancelled = false;
+
     const getData = async () => {
       try {
         const res = await fetch(`${TMDB_BASE_URL}${endpoint}`, TMDB_API_OPTIONS);
+        if (!res.ok) return;
         const json = await res.json();
-        dispatch(actionCreator(json.results));
-      
-        
+        if (!isCancelled && json?.results) {
+          dispatch(actionCreator(json.results));
+        }
       } catch (err) {
-        console.error("Failed to fetch TMDB data:", err);
+        if (!isCancelled) {
+          console.error("Failed to fetch TMDB data:", err);
+        }
       }
     };
 
     getData();
+
+    return () => {
+      isCancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [endpoint]);
+  }, [endpoint, cachedData]);
 };
 
 export default useFetchAndDispatch;
