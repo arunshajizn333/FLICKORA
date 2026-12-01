@@ -143,15 +143,15 @@ const AiAssistantPage = () => {
   }, [searchedMovieResults, selectedTitle]);
 
   return (
-    <div className="min-h-[calc(100vh-72px)] w-full bg-[#11100f] text-[#ebe6dd] overflow-x-clip">
+    <div className="min-h-[calc(100vh-72px)] w-full bg-[#0b0e14] text-[#f1f5f9] overflow-x-clip">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-10">
         {/* Top Centered Search Section */}
         <section className="max-w-2xl mx-auto text-center space-y-6">
           <div>
-            <h1 className="font-cinema text-3xl sm:text-5xl text-[#ebe6dd] leading-[1.08] tracking-normal">
+            <h1 className="font-cinema text-3xl sm:text-5xl text-[#f1f5f9] leading-[1.08] tracking-normal">
               {t.aiPage.title}
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#9e9589] max-w-xl mx-auto leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#94a3b8] max-w-xl mx-auto leading-relaxed">
               {t.aiPage.description}
             </p>
           </div>
@@ -159,7 +159,7 @@ const AiAssistantPage = () => {
           {/* Understated Search Form */}
           <form
             onSubmit={handleSearch}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border-b border-[#342f2a] focus-within:border-[#c84b31] pb-2 transition-colors"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border-b border-[#1e2430] focus-within:border-[#0ea5e9] pb-2 transition-colors"
           >
             <input
               name="search"
@@ -168,13 +168,13 @@ const AiAssistantPage = () => {
               onChange={(e) => setInputValue(e.target.value)}
               placeholder={t.aiSearchPlaceholder}
               required
-              className="flex-1 bg-transparent text-sm sm:text-base text-[#ebe6dd] placeholder-[#6b645c] py-2 px-1 focus:outline-none text-left"
+              className="flex-1 bg-transparent text-sm sm:text-base text-[#f1f5f9] placeholder-[#64748b] py-2 px-1 focus:outline-none text-left"
             />
 
             <button
               type="submit"
               disabled={isLoading}
-              className="px-6 py-2.5 rounded bg-[#c84b31] hover:bg-[#d6573d] active:bg-[#b23e26] text-[#fdfbf7] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+              className="px-6 py-2.5 rounded-md bg-gradient-to-r from-[#0ea5e9] to-[#0284c7] hover:from-[#38bdf8] hover:to-[#0ea5e9] text-white text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0 shadow-[0_4px_16px_rgba(2,132,199,0.3)]"
             >
               {isLoading ? "Searching…" : t.aiPage.buttonLabel}
             </button>
@@ -192,8 +192,8 @@ const AiAssistantPage = () => {
                   disabled={isLoading}
                   className={`text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50 border-b pb-0.5 ${
                     isSelected
-                      ? "text-[#e06c53] border-[#c84b31] font-medium"
-                      : "text-[#9e9589] hover:text-[#ebe6dd] border-transparent hover:border-[#4a433c]"
+                      ? "text-[#38bdf8] border-[#0ea5e9] font-medium"
+                      : "text-[#94a3b8] hover:text-[#f1f5f9] border-transparent hover:border-[#2d3646]"
                   }`}
                 >
                   {topic}
@@ -205,7 +205,7 @@ const AiAssistantPage = () => {
           {error && (
             <div
               role="alert"
-              className="bg-[#2a1614] border border-[#6e2c23] text-[#f0a599] text-xs sm:text-sm px-4 py-3 rounded text-left"
+              className="bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs sm:text-sm px-4 py-3 rounded-md text-left"
             >
               {error}
             </div>
@@ -216,15 +216,15 @@ const AiAssistantPage = () => {
         <section className="space-y-6">
             {/* Underline Title Filter Tabs */}
             {!isLoading && recommendedTitles.length > 0 && (
-              <div className="border-b border-[#24211d] pb-3 flex flex-wrap items-center justify-between gap-4">
+              <div className="border-b border-[#1e2430] pb-3 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                   <button
                     type="button"
                     onClick={() => setSelectedTitle(null)}
                     className={`text-xs sm:text-sm pb-1 border-b-2 transition-colors cursor-pointer ${
                       selectedTitle === null
-                        ? "border-[#c84b31] text-[#ebe6dd] font-medium"
-                        : "border-transparent text-[#857d73] hover:text-[#ebe6dd]"
+                        ? "border-[#0ea5e9] text-[#f1f5f9] font-medium"
+                        : "border-transparent text-[#64748b] hover:text-[#f1f5f9]"
                     }`}
                   >
                     {t.aiPage.allResults}
@@ -243,8 +243,8 @@ const AiAssistantPage = () => {
                         }
                         className={`text-xs sm:text-sm pb-1 border-b-2 transition-colors cursor-pointer ${
                           isSelected
-                            ? "border-[#c84b31] text-[#ebe6dd] font-medium"
-                            : "border-transparent text-[#857d73] hover:text-[#ebe6dd]"
+                            ? "border-[#0ea5e9] text-[#f1f5f9] font-medium"
+                            : "border-transparent text-[#64748b] hover:text-[#f1f5f9]"
                         }`}
                       >
                         {title}
@@ -253,7 +253,7 @@ const AiAssistantPage = () => {
                   })}
                 </div>
 
-                <span className="text-xs text-[#7a7268]">
+                <span className="text-xs text-[#64748b]">
                   {visibleMovies.length}{" "}
                   {visibleMovies.length === 1 ? "film" : "films"}
                 </span>
@@ -287,11 +287,11 @@ const AiAssistantPage = () => {
             {!isLoading &&
               recommendedTitles.length === 0 &&
               visibleMovies.length === 0 && (
-                <div className="border border-dashed border-[#2b2723] rounded-md px-6 py-16 text-center">
-                  <p className="font-cinema text-2xl text-[#b5ada2]">
+                <div className="border border-dashed border-[#1e2430] rounded-md px-6 py-16 text-center">
+                  <p className="font-cinema text-2xl text-[#cbd5e1]">
                     {t.aiPage.title}
                   </p>
-                  <p className="mt-2 text-xs sm:text-sm text-[#7a7268] max-w-md mx-auto">
+                  <p className="mt-2 text-xs sm:text-sm text-[#64748b] max-w-md mx-auto">
                     {t.aiPage.description}
                   </p>
                 </div>

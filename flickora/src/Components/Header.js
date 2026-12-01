@@ -107,7 +107,7 @@ const Header = () => {
   }
 
   return (
-    <header className="w-full bg-[#11100f] border-b border-[#24211d] px-3 sm:px-6 lg:px-8 py-3 sticky top-0 z-50">
+    <header className="w-full bg-[#0b0e14] border-b border-[#1e2430] px-3 sm:px-6 lg:px-8 py-3 sticky top-0 z-50">
       <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
       {/* Left: Brand Logo */}
       <div className="flex items-center shrink-0">
@@ -125,7 +125,7 @@ const Header = () => {
         >
           <img
             src={logo}
-            alt="Flickora"
+            alt="Flickora AI"
             className="h-7 sm:h-9 lg:h-10 w-auto object-contain hover:opacity-90 transition-opacity"
           />
         </div>
@@ -143,12 +143,12 @@ const Header = () => {
                 type="button"
                 onClick={() => handleNavitem(item)}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${isActive
-                  ? 'bg-[#1f1c19] text-[#ebe6dd] border border-[#c84b31]/50'
-                  : 'text-[#9e9589] hover:text-[#ebe6dd] hover:bg-[#191715]'
+                  ? 'bg-[#131720] text-[#f1f5f9] border border-[#0ea5e9]/50'
+                  : 'text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131720]'
                   }`}
               >
                 {item.isAi && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#c84b31] shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shrink-0" />
                 )}
                 <span>{item.name}</span>
               </button>
@@ -162,7 +162,7 @@ const Header = () => {
         {user && (
           <div className="relative hidden sm:flex items-center">
             <svg
-              className="w-4 h-4 text-[#7a7268] absolute left-3.5 pointer-events-none"
+              className="w-4 h-4 text-[#64748b] absolute left-3.5 pointer-events-none"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -174,7 +174,7 @@ const Header = () => {
             <input
               type="text"
               placeholder={t.header.searchPlaceholder}
-              className="w-44 md:w-52 xl:w-64 bg-[#191715] text-xs sm:text-sm text-[#ebe6dd] placeholder-[#6b645c] rounded-md pl-9 pr-4 py-2 border border-[#2b2723] focus:outline-none focus:border-[#c84b31] transition-colors"
+              className="w-44 md:w-52 xl:w-64 bg-[#131720] text-xs sm:text-sm text-[#f1f5f9] placeholder-[#64748b] rounded-md pl-9 pr-4 py-2 border border-[#1e2430] focus:outline-none focus:border-[#0ea5e9] transition-colors"
             />
           </div>
         )}
@@ -187,14 +187,14 @@ const Header = () => {
             aria-haspopup="listbox"
             aria-expanded={showLangDropdown}
             onClick={() => setShowLangDropdown((prev) => !prev)}
-            className={`flex items-center gap-1.5 sm:gap-2 bg-[#191715] hover:bg-[#211e1b] text-[#ebe6dd] text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-md border transition-colors cursor-pointer ${
+            className={`flex items-center gap-1.5 sm:gap-2 bg-[#131720] hover:bg-[#1a202c] text-[#f1f5f9] text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-md border transition-colors cursor-pointer ${
               showLangDropdown
-                ? 'border-[#c84b31] text-[#ebe6dd]'
-                : 'border-[#2b2723] hover:border-[#3d3731]'
+                ? 'border-[#0ea5e9] text-[#f1f5f9]'
+                : 'border-[#1e2430] hover:border-[#2d3646]'
             }`}
           >
             <svg
-              className="w-3.5 h-3.5 text-[#c84b31] shrink-0"
+              className="w-3.5 h-3.5 text-[#38bdf8] shrink-0"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -206,8 +206,8 @@ const Header = () => {
             </svg>
             <span className="whitespace-nowrap">{selectedLanguageObj.name}</span>
             <svg
-              className={`w-3.5 h-3.5 text-[#7a7268] shrink-0 transition-transform duration-200 ${
-                showLangDropdown ? 'rotate-180 text-[#ebe6dd]' : ''
+              className={`w-3.5 h-3.5 text-[#64748b] shrink-0 transition-transform duration-200 ${
+                showLangDropdown ? 'rotate-180 text-[#f1f5f9]' : ''
               }`}
               fill="none"
               stroke="currentColor"
@@ -223,7 +223,7 @@ const Header = () => {
             <div
               role="listbox"
               aria-label="Select language"
-              className="absolute right-0 mt-2 w-40 bg-[#191715] border border-[#2b2723] rounded-md shadow-[0_12px_32px_rgba(0,0,0,0.65)] py-1.5 z-50"
+              className="absolute right-0 mt-2 w-40 bg-[#131720] border border-[#1e2430] rounded-md shadow-[0_12px_32px_rgba(0,0,0,0.65)] py-1.5 z-50"
             >
               {SUPPORTED_LANGUAGES.map((item) => {
                 const isSelected = item.identifier === pageLanguage;
@@ -239,14 +239,14 @@ const Header = () => {
                     }}
                     className={`w-full flex items-center justify-between px-3.5 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#24201c] text-[#ebe6dd] font-medium'
-                        : 'text-[#9e9589] hover:text-[#ebe6dd] hover:bg-[#211e1b]'
+                        ? 'bg-[#1a202c] text-[#f1f5f9] font-medium'
+                        : 'text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#1a202c]'
                     }`}
                   >
                     <span>{item.name}</span>
                     {isSelected && (
                       <svg
-                        className="w-3.5 h-3.5 text-[#c84b31] shrink-0"
+                        className="w-3.5 h-3.5 text-[#38bdf8] shrink-0"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2.5"
@@ -269,7 +269,7 @@ const Header = () => {
             <button
               type="button"
               aria-label={t.header.notifications}
-              className="relative p-2 rounded-md text-[#9e9589] hover:text-[#ebe6dd] hover:bg-[#191715] transition-colors shrink-0"
+              className="relative p-2 rounded-md text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131720] transition-colors shrink-0"
             >
               <svg
                 className="w-5 h-5"
@@ -281,8 +281,8 @@ const Header = () => {
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
-              {/* Terracotta Notification Badge Dot */}
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#c84b31] rounded-full ring-2 ring-[#11100f]" />
+              {/* Cyan Notification Badge Dot */}
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#0ea5e9] rounded-full ring-2 ring-[#0b0e14]" />
             </button>
 
             {/* User Profile Avatar with dropdown */}
@@ -291,7 +291,7 @@ const Header = () => {
                 type="button"
                 onClick={() => setShowDropdown((prev) => !prev)}
                 aria-label="User menu"
-                className="w-8 h-8 rounded-full bg-[#24201c] flex items-center justify-center text-[#ebe6dd] overflow-hidden border border-[#3a342e] hover:border-[#c84b31] transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#1a202c] flex items-center justify-center text-[#f1f5f9] overflow-hidden border border-[#2d3646] hover:border-[#0ea5e9] transition-colors cursor-pointer"
               >
                 <img
                   src={
@@ -305,18 +305,18 @@ const Header = () => {
 
               {/* User Dropdown */}
               {showDropdown && (
-                <div className="absolute right-0 mt-2 w-48 bg-[#191715] border border-[#2b2723] rounded-md shadow-2xl py-2 z-50 text-xs">
-                  <div className="px-4 py-2 border-b border-[#24211d]">
-                    <p className="font-semibold text-[#ebe6dd] truncate">
+                <div className="absolute right-0 mt-2 w-48 bg-[#131720] border border-[#1e2430] rounded-md shadow-2xl py-2 z-50 text-xs">
+                  <div className="px-4 py-2 border-b border-[#1e2430]">
+                    <p className="font-semibold text-[#f1f5f9] truncate">
                       {user?.displayName || t.header.user}
                     </p>
-                    <p className="text-[#857d73] truncate">{user?.email || ''}</p>
+                    <p className="text-[#64748b] truncate">{user?.email || ''}</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="w-full text-left px-4 py-2 text-[#e06c53] hover:bg-[#211e1b] transition-colors"
+                    className="w-full text-left px-4 py-2 text-rose-400 hover:bg-[#1a202c] transition-colors"
                   >
                     {t.header.signOut}
                   </button>
@@ -330,7 +330,7 @@ const Header = () => {
               onClick={() => setShowMobileMenu((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={showMobileMenu}
-              className="lg:hidden p-2 rounded-md text-[#9e9589] hover:text-[#ebe6dd] hover:bg-[#191715] transition-colors shrink-0 cursor-pointer"
+              className="lg:hidden p-2 rounded-md text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131720] transition-colors shrink-0 cursor-pointer"
             >
               {showMobileMenu ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -349,10 +349,10 @@ const Header = () => {
 
       {/* Mobile & Tablet Drawer */}
       {user && showMobileMenu && (
-        <div className="lg:hidden mt-3 pt-3 border-t border-[#24211d] space-y-3">
+        <div className="lg:hidden mt-3 pt-3 border-t border-[#1e2430] space-y-3">
           <div className="relative flex sm:hidden items-center">
             <svg
-              className="w-4 h-4 text-[#7a7268] absolute left-3.5 pointer-events-none"
+              className="w-4 h-4 text-[#64748b] absolute left-3.5 pointer-events-none"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -364,7 +364,7 @@ const Header = () => {
             <input
               type="text"
               placeholder={t.header.searchPlaceholder}
-              className="w-full bg-[#191715] text-xs text-[#ebe6dd] placeholder-[#6b645c] rounded-md pl-9 pr-4 py-2 border border-[#2b2723] focus:outline-none focus:border-[#c84b31]"
+              className="w-full bg-[#131720] text-xs text-[#f1f5f9] placeholder-[#64748b] rounded-md pl-9 pr-4 py-2 border border-[#1e2430] focus:outline-none focus:border-[#0ea5e9]"
             />
           </div>
 
@@ -378,12 +378,12 @@ const Header = () => {
                   onClick={() => handleNavitem(item)}
                   className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#1f1c19] text-[#ebe6dd] border border-[#c84b31]/50'
-                      : 'text-[#9e9589] hover:text-[#ebe6dd] bg-[#191715]'
+                      ? 'bg-[#131720] text-[#f1f5f9] border border-[#0ea5e9]/50'
+                      : 'text-[#94a3b8] hover:text-[#f1f5f9] bg-[#131720]'
                   }`}
                 >
                   {item.isAi && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#c84b31] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shrink-0" />
                   )}
                   <span>{item.name}</span>
                 </button>

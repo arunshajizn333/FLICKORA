@@ -6,7 +6,7 @@ const MovieLists = ({ title, movies }) => {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+      <h2 className="font-cinema text-2xl sm:text-[28px] text-[#f1f5f9] tracking-normal">
         {title}
       </h2>
 

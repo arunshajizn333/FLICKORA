@@ -11,7 +11,7 @@ const MovieCards = ({ posterPath, title, rating, allowNoPoster = false }) => {
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
   return (
-    <div className="group relative w-[132px] sm:w-44 md:w-48 shrink-0 aspect-[2/3] rounded-xl overflow-hidden bg-[#121124] border border-white/10 hover:border-purple-500/50 transition-all duration-300 shadow-lg cursor-pointer">
+    <div className="group relative w-[132px] sm:w-44 md:w-48 shrink-0 aspect-[2/3] rounded-lg overflow-hidden bg-[#131720] border border-[#1e2430] hover:border-[#0ea5e9]/70 transition-colors duration-300 shadow-lg cursor-pointer">
       {!isLoaded && (
         <MovieCardShimmer className="absolute inset-0 !w-full !h-full !border-0" />
       )}
@@ -28,8 +28,8 @@ const MovieCards = ({ posterPath, title, rating, allowNoPoster = false }) => {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#1a1736] to-[#100e20]">
-          <span className="text-xs sm:text-sm font-semibold text-gray-200 line-clamp-3">
+        <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#131720]">
+          <span className="text-xs sm:text-sm font-semibold text-[#f1f5f9] line-clamp-3">
             {title || "Untitled"}
           </span>
           {formattedRating && (

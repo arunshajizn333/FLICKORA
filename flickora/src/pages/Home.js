@@ -8,7 +8,7 @@ const Home = () => {
   useHomeMovies();
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto text-white overflow-x-clip">
+    <div className="w-full max-w-[1600px] mx-auto text-[#f1f5f9] overflow-x-clip">
       {/* Top Hero Grid: Featured Carousel (8 cols) + Flickora AI Card (4 cols) */}
       <section className="w-full px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">

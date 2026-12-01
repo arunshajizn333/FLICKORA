@@ -171,18 +171,15 @@ const SigninupPage = () => {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-76px)] w-full flex items-center justify-center bg-[#0d0d12] px-4 py-12 sm:py-16">
-      {/* Subtle, tasteful background vignette (no excessive neon AI glow) */}
-      <div className="absolute inset-0 bg-radial from-neutral-900/40 via-transparent to-[#0d0d12] pointer-events-none" />
-
+    <div className="relative min-h-[calc(100vh-76px)] w-full flex items-center justify-center bg-[#0b0e14] px-4 py-12 sm:py-16">
       {/* Focused Authentication Card */}
-      <div className="relative z-10 w-full max-w-[420px] bg-[#15151b] border border-neutral-800/80 rounded-2xl p-5 sm:p-8 shadow-2xl">
+      <div className="relative z-10 w-full max-w-[420px] bg-[#131720] border border-[#1e2430] rounded-xl p-5 sm:p-8 shadow-2xl">
         {/* Header Title & Subtitle */}
         <div className="mb-7">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <h1 className="font-cinema text-3xl sm:text-4xl text-[#f1f5f9] tracking-normal">
             {authMode === "Sign Up" ? t.createAccountTitle : t.signInTitle}
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-400 mt-1.5">
+          <p className="text-xs sm:text-sm text-[#94a3b8] mt-1.5">
             {authMode === "Sign Up"
               ? t.signUpSubtitle
               : t.signInSubtitle}
@@ -236,7 +233,7 @@ const SigninupPage = () => {
             <div>
               <label
                 htmlFor="username"
-                className="block text-xs font-medium text-neutral-300 mb-1.5"
+                className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
               >
                 {t.usernameLabel}
               </label>
@@ -248,7 +245,7 @@ const SigninupPage = () => {
                 required
                 autoComplete="username"
                 disabled={isLoading}
-                className="w-full px-3.5 py-2.5 bg-[#1e1e26] border border-neutral-700/80 rounded-lg text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-colors disabled:opacity-50"
+                className="w-full px-3.5 py-2.5 bg-[#0b0e14] border border-[#1e2430] rounded-md text-sm text-[#f1f5f9] placeholder-[#64748b] focus:outline-none focus:border-[#0ea5e9] transition-colors disabled:opacity-50"
               />
             </div>
           )}
@@ -257,7 +254,7 @@ const SigninupPage = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-xs font-medium text-neutral-300 mb-1.5"
+              className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
             >
               {t.emailLabel}
             </label>
@@ -269,7 +266,7 @@ const SigninupPage = () => {
               required
               autoComplete="email"
               disabled={isLoading}
-              className="w-full px-3.5 py-2.5 bg-[#1e1e26] border border-neutral-700/80 rounded-lg text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-colors disabled:opacity-50"
+              className="w-full px-3.5 py-2.5 bg-[#0b0e14] border border-[#1e2430] rounded-md text-sm text-[#f1f5f9] placeholder-[#64748b] focus:outline-none focus:border-[#0ea5e9] transition-colors disabled:opacity-50"
             />
           </div>
 
@@ -278,7 +275,7 @@ const SigninupPage = () => {
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="password"
-                className="block text-xs font-medium text-neutral-300"
+                className="block text-xs font-medium text-[#cbd5e1]"
               >
                 {t.passwordLabel}
               </label>
@@ -287,7 +284,7 @@ const SigninupPage = () => {
                   type="button"
                   onClick={handleForgotPassword}
                   disabled={isLoading}
-                  className="text-xs text-neutral-400 hover:text-red-400 transition-colors cursor-pointer"
+                  className="text-xs text-[#94a3b8] hover:text-[#38bdf8] transition-colors cursor-pointer"
                 >
                   {t.forgotPassword}
                 </button>
@@ -304,7 +301,7 @@ const SigninupPage = () => {
                   authMode === "Sign Up" ? "new-password" : "current-password"
                 }
                 disabled={isLoading}
-                className="w-full pl-3.5 pr-10 py-2.5 bg-[#1e1e26] border border-neutral-700/80 rounded-lg text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-colors disabled:opacity-50"
+                className="w-full pl-3.5 pr-10 py-2.5 bg-[#0b0e14] border border-[#1e2430] rounded-md text-sm text-[#f1f5f9] placeholder-[#64748b] focus:outline-none focus:border-[#0ea5e9] transition-colors disabled:opacity-50"
               />
               <button
                 type="button"
@@ -347,11 +344,11 @@ const SigninupPage = () => {
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
               disabled={isLoading}
-              className="w-4 h-4 rounded bg-[#1e1e26] border-neutral-700 text-red-600 focus:ring-red-600/30 accent-red-600 cursor-pointer"
+              className="w-4 h-4 rounded bg-[#0b0e14] border-[#1e2430] text-[#0ea5e9] focus:ring-[#0ea5e9]/30 accent-[#0ea5e9] cursor-pointer"
             />
             <label
               htmlFor="remember-me"
-              className="text-xs text-neutral-300 select-none cursor-pointer"
+              className="text-xs text-[#94a3b8] select-none cursor-pointer"
             >
               {t.rememberMe}
             </label>
@@ -361,7 +358,7 @@ const SigninupPage = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full mt-2 py-3 px-4 bg-[#e50914] hover:bg-[#c11119] active:bg-[#a50d15] text-white text-sm font-semibold rounded-lg transition-colors shadow-md disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-[#0ea5e9] to-[#0284c7] hover:from-[#38bdf8] hover:to-[#0ea5e9] text-white text-sm font-semibold rounded-md transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(2,132,199,0.3)]"
           >
             {isLoading ? (
               <>
@@ -394,11 +391,11 @@ const SigninupPage = () => {
 
         {/* Divider */}
         <div className="relative flex items-center justify-center my-5">
-          <div className="border-t border-neutral-800 w-full" />
-          <span className="bg-[#15151b] px-3 text-[11px] uppercase tracking-wider text-neutral-500 font-medium">
+          <div className="border-t border-[#1e2430] w-full" />
+          <span className="bg-[#131720] px-3 text-[11px] uppercase tracking-wider text-[#64748b] font-medium">
             {t.or}
           </span>
-          <div className="border-t border-neutral-800 w-full" />
+          <div className="border-t border-[#1e2430] w-full" />
         </div>
 
         {/* Real Working Google OAuth Button */}
@@ -406,7 +403,7 @@ const SigninupPage = () => {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={isLoading}
-          className="w-full py-2.5 px-4 bg-[#1e1e26] hover:bg-[#262631] border border-neutral-700/80 rounded-lg text-sm font-medium text-neutral-200 hover:text-white transition-colors flex items-center justify-center gap-3 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full py-2.5 px-4 bg-[#0b0e14] hover:bg-[#1a202c] border border-[#1e2430] rounded-md text-sm font-medium text-[#f1f5f9] transition-colors flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24">
             <path
@@ -430,7 +427,7 @@ const SigninupPage = () => {
         </button>
 
         {/* Toggle Mode Link */}
-        <p className="text-xs text-neutral-400 text-center mt-6">
+        <p className="text-xs text-[#94a3b8] text-center mt-6">
           {authMode === "Sign Up"
             ? t.alreadyHaveAccount
             : t.newToFlickora}{" "}
@@ -438,7 +435,7 @@ const SigninupPage = () => {
             type="button"
             onClick={toggleAuthMode}
             disabled={isLoading}
-            className="text-white hover:underline font-semibold ml-1 cursor-pointer"
+            className="text-[#f1f5f9] hover:text-[#38bdf8] hover:underline font-semibold ml-1 cursor-pointer transition-colors"
           >
             {authMode === "Sign Up" ? t.signInNow : t.signUpNow}
           </button>

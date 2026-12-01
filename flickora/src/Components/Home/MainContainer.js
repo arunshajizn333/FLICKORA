@@ -40,7 +40,7 @@ const MainContainer = () => {
   const activeDot = currentIndex % totalDots;
 
   return (
-    <div className="relative w-full h-full min-h-[360px] sm:min-h-[380px] lg:min-h-0 lg:aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65)] bg-[#0b0b14]">
+    <div className="relative w-full h-full min-h-[360px] sm:min-h-[380px] lg:min-h-0 lg:aspect-video rounded-xl overflow-hidden border border-[#1e2430] shadow-[0_20px_50px_rgba(0,0,0,0.6)] bg-[#0b0e14]">
       <VideoBackground
         movieId={id}
         backdropPath={backdrop_path}
@@ -103,7 +103,7 @@ const MainContainer = () => {
           <span
             key={idx}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              idx === activeDot ? "w-5 bg-purple-500" : "w-1.5 bg-white/30"
+              idx === activeDot ? "w-5 bg-[#0ea5e9]" : "w-1.5 bg-[#f1f5f9]/30"
             }`}
           />
         ))}

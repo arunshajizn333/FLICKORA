@@ -28,11 +28,11 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="w-full bg-[#11100f] border-t border-[#24211d] text-[#9e9589]">
+    <footer className="w-full bg-[#0b0e14] border-t border-[#1e2430] text-[#94a3b8]">
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           <div>
-            <h4 className="text-[#ebe6dd] text-xs font-semibold uppercase tracking-wider mb-3">
+            <h4 className="text-[#f1f5f9] text-xs font-semibold uppercase tracking-wider mb-3">
               {t.footer.discoverTitle}
             </h4>
             <ul className="space-y-2 text-xs">
@@ -40,7 +40,7 @@ const Footer = () => {
                 <li key={item.key}>
                   <a
                     href={item.href}
-                    className="hover:text-[#ebe6dd] transition-colors"
+                    className="hover:text-[#f1f5f9] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -50,7 +50,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-[#ebe6dd] text-xs font-semibold uppercase tracking-wider mb-3">
+            <h4 className="text-[#f1f5f9] text-xs font-semibold uppercase tracking-wider mb-3">
               {t.footer.companyTitle}
             </h4>
             <ul className="space-y-2 text-xs">
@@ -58,7 +58,7 @@ const Footer = () => {
                 <li key={item.key}>
                   <a
                     href={item.href}
-                    className="hover:text-[#ebe6dd] transition-colors"
+                    className="hover:text-[#f1f5f9] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -68,7 +68,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-[#ebe6dd] text-xs font-semibold uppercase tracking-wider mb-3">
+            <h4 className="text-[#f1f5f9] text-xs font-semibold uppercase tracking-wider mb-3">
               {t.footer.supportTitle}
             </h4>
             <ul className="space-y-2 text-xs">
@@ -76,7 +76,7 @@ const Footer = () => {
                 <li key={item.key}>
                   <a
                     href={item.href}
-                    className="hover:text-[#ebe6dd] transition-colors"
+                    className="hover:text-[#f1f5f9] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -86,14 +86,14 @@ const Footer = () => {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <h4 className="font-cinema text-lg text-[#ebe6dd] tracking-normal mb-2">
-              Flickora
+            <h4 className="font-cinema text-lg text-[#f1f5f9] tracking-normal mb-2">
+              Flickora <span className="text-[#38bdf8]">AI</span>
             </h4>
-            <p className="text-xs text-[#857d73] leading-relaxed mb-4">
+            <p className="text-xs text-[#94a3b8] leading-relaxed mb-4">
               {t.footer.brandDescription}
             </p>
-            <p className="text-[11px] text-[#6b645c]">
-              © {currentYear} Flickora. {t.footer.rightsReserved}
+            <p className="text-[11px] text-[#64748b]">
+              © {currentYear} Flickora AI. {t.footer.rightsReserved}
             </p>
           </div>
         </div>

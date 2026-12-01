@@ -13,22 +13,17 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
   return (
-    <div className="relative z-10 flex flex-col justify-center h-full px-11 sm:px-14 md:px-16 py-8 sm:py-6 bg-gradient-to-r from-[#090914]/95 via-[#090914]/75 via-55% sm:via-45% to-transparent max-w-full select-none">
+    <div className="relative z-10 flex flex-col justify-center h-full px-11 sm:px-14 md:px-16 py-8 sm:py-6 bg-gradient-to-r from-[#0b0e14]/95 via-[#0b0e14]/75 via-55% sm:via-45% to-transparent max-w-full select-none">
       <div className="max-w-md lg:max-w-lg">
         {/* Featured Movie Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 border border-white/15 backdrop-blur-md text-[11px] sm:text-xs font-medium text-gray-200 mb-3">
-          <svg
-            className="w-3.5 h-3.5 text-amber-400 fill-current"
-            viewBox="0 0 24 24"
-          >
-            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
-          </svg>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#131720]/85 border border-[#1e2430] text-[11px] sm:text-xs font-medium text-[#f1f5f9] mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
           <span>{t.home.featuredMovie}</span>
         </div>
 
         {/* Shimmer while logo loads -> Official Movie Logo -> Fallback Title Text */}
         {isLogoLoading ? (
-          <div className="h-10 sm:h-14 md:h-16 w-48 sm:w-64 bg-white/10 rounded-xl animate-pulse" />
+          <div className="h-10 sm:h-14 md:h-16 w-48 sm:w-64 bg-[#1e2430] rounded-md animate-pulse" />
         ) : movieLogo ? (
           <img
             src={`https://image.tmdb.org/t/p/w500${movieLogo}`}
@@ -36,7 +31,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
             className="max-h-14 sm:max-h-20 md:max-h-24 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[340px] object-contain object-left drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] transition-opacity duration-500"
           />
         ) : (
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.12em] text-white drop-shadow-2xl leading-tight">
+          <h1 className="font-cinema text-3xl sm:text-4xl md:text-5xl text-[#f1f5f9] drop-shadow-2xl leading-tight">
             {title}
           </h1>
         )}
@@ -71,7 +66,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-4 sm:mt-5">
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-gradient-to-r from-[#8b5cf6] to-[#7c3aed] hover:from-[#9d74f7] hover:to-[#8b5cf6] text-white font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(124,58,237,0.45)] cursor-pointer select-none"
+            className="group flex items-center justify-center gap-2 bg-gradient-to-r from-[#0ea5e9] to-[#0284c7] hover:from-[#38bdf8] hover:to-[#0ea5e9] text-white font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm transition-all cursor-pointer select-none shadow-[0_4px_16px_rgba(2,132,199,0.35)]"
           >
             <svg
               className="w-3.5 h-3.5 fill-current transition-transform group-hover:scale-110"
@@ -84,7 +79,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
 
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-black/45 hover:bg-black/65 text-white font-medium px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm backdrop-blur-md border border-white/20 active:scale-95 transition-all duration-200 cursor-pointer select-none"
+            className="group flex items-center justify-center gap-2 bg-[#131720]/85 hover:bg-[#1a202c] text-[#f1f5f9] font-medium px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm border border-[#1e2430] transition-colors cursor-pointer select-none"
           >
             <svg
               className="w-4 h-4 transition-transform group-hover:scale-110"

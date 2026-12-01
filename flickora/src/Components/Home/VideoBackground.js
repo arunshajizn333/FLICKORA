@@ -148,7 +148,7 @@ const VideoBackground = ({ movieId, backdropPath, title }) => {
   }, [trailerKey]);
 
   return (
-    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none bg-[#0b0b14]">
+    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none bg-[#0b0e14]">
       {/* High-res TMDB Backdrop (shown first, and as fallback if no trailer is available) */}
       {backdropPath && (
         <img
