@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { TMDB_BASE_URL, TMDB_API_OPTIONS } from "../constants";
+import { TMDB_BASE_URL, TMDB_API_OPTIONS } from "../utils/constants";
 
 const useFetchAndDispatch = (endpoint, actionCreator, selector) => {
   const dispatch = useDispatch();

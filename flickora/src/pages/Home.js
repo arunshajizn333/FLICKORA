@@ -1,5 +1,5 @@
 import React from "react";
-import useHomeMovies from "../utils/hooks/useHomeMovies";
+import useHomeMovies from "../hooks/useHomeMovies";
 import MainContainer from "../components/Home/MainContainer";
 import SecondaryContainer from "../components/Home/SecondaryContainer";
 

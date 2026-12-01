@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   addCurrentCarousel,
   setCurrentCarouselIndex,
-} from "../reduxStore/moviesSlice";
+} from "../utils/reduxStore/moviesSlice";
 
 const CAROUSEL_INTERVAL_MS = 30000; // 30 seconds per movie
 

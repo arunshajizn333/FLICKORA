@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import useTrailerFinder from "../../utils/hooks/useTrailerFinder";
+import useTrailerFinder from "../../hooks/useTrailerFinder";
 
 const loadYouTubeAPI = () => {
   if (window.YT && window.YT.Player) {

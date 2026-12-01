@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { TMDB_API_OPTIONS, TMDB_BASE_URL } from "../constants";
+import { TMDB_API_OPTIONS, TMDB_BASE_URL } from "../utils/constants";
 import {
   addMovieLogo,
   addTrailerVideo,
   setIsLogoLoading,
-} from "../reduxStore/moviesSlice";
+} from "../utils/reduxStore/moviesSlice.js";
 
 const checkYouTubeAvailability = async (key) => {
   const controller = new AbortController();

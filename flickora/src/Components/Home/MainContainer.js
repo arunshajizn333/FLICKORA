@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import VideoTitle from "./VideoTitle";
 import VideoBackground from "./VideoBackground";
 import MainContainerShimmer from "../shimmers/MainContainerShimmer";
-import useMainCarousel from "../../utils/hooks/useMainCarousel";
+import useMainCarousel from "../../hooks/useMainCarousel";
 import {
   addCurrentCarousel,
   setCurrentCarouselIndex,

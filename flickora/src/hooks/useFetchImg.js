@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_IMG_URL, TMDB_API_OPTIONS } from "../constants";
+import { API_IMG_URL, TMDB_API_OPTIONS } from "../utils/constants";
 
 const useFetchImg = (movieId) => {
   const [images, setImages] = useState(null);
