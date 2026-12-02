@@ -168,6 +168,8 @@ const VideoBackground = ({ movieId, backdropPath, title }) => {
         />
       )}
 
+      {/* Full-bleed dark shade over trailer & backdrop for readable foreground text */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b0c0e]/90 via-[#0b0c0e]/60 via-45% to-transparent pointer-events-none" />
       {/* Bottom subtle gradient for card edge & pagination dots */}
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0c0e]/95 via-transparent to-transparent pointer-events-none" />
     </div>

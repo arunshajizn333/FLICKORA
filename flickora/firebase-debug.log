@@ -1,0 +1,53 @@
+[debug] [2026-12-02T11:14:17.445Z] ----------------------------------------------------------------------
+[debug] [2026-12-02T11:14:17.450Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Arun Shaji\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2026-12-02T11:14:17.451Z] CLI Version:   15.36.0
+[debug] [2026-12-02T11:14:17.452Z] Platform:      win32
+[debug] [2026-12-02T11:14:17.452Z] Node Version:  v24.11.1
+[debug] [2026-12-02T11:14:17.452Z] Detected Agent: antigravity
+[debug] [2026-12-02T11:14:17.453Z] Time:          Wed Dec 02 2026 16:44:17 GMT+0530 (India Standard Time)
+[debug] [2026-12-02T11:14:17.453Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-02T11:14:24.399Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T11:14:24.399Z] > authorizing via signed-in user (arunshajizn@gmail.com)
+[debug] [2026-12-02T11:14:24.400Z] [iam] checking project flickoraai for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-02T11:14:24.455Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:24.457Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:24.473Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/flickoraai:testIamPermissions [none]
+[debug] [2026-12-02T11:14:24.474Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/flickoraai:testIamPermissions  x-goog-user-project=flickoraai
+[debug] [2026-12-02T11:14:24.476Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/flickoraai:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-02T11:14:26.208Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/flickoraai:testIamPermissions 200
+[debug] [2026-12-02T11:14:26.209Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/flickoraai:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-02T11:14:26.216Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:26.218Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:26.219Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/flickoraai [none]
+[debug] [2026-12-02T11:14:26.830Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/flickoraai 200
+[debug] [2026-12-02T11:14:26.831Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/flickoraai {"projectId":"flickoraai","projectNumber":"610558675486","displayName":"FlickoraAI","name":"projects/flickoraai","resources":{"hostingSite":"flickoraai"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_c2ebc5a8-4a84-4abe-8801-509162ba9132"}
+[info] 
+[info] === Deploying to 'flickoraai'...
+[info] 
+[info] i  deploying firestore, hosting 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-02T11:14:26.847Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:26.847Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:26.848Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/flickoraai/databases/(default) [none]
+[debug] [2026-12-02T11:14:27.398Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/flickoraai/databases/(default) 200
+[debug] [2026-12-02T11:14:27.398Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/flickoraai/databases/(default) {"name":"projects/flickoraai/databases/(default)","uid":"cf4f5c26-c945-414c-9c9e-20b9acd06d12","createTime":"2026-11-17T15:39:14.784760Z","updateTime":"2026-11-17T15:39:14.784760Z","locationId":"asia-south1","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-02T10:14:27.565807Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"j","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IPbUk/jLtJgDMNCQidDPn5gD"}
+[info] i  firestore: reading indexes from firestore.indexes.json... 
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-12-02T11:14:27.405Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:27.405Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:27.406Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/flickoraai:test [none]
+[debug] [2026-12-02T11:14:27.406Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/flickoraai:test [omitted]
+[debug] [2026-12-02T11:14:29.027Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/flickoraai:test 200
+[debug] [2026-12-02T11:14:29.028Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/flickoraai:test {}
+[info] +  cloud.firestore: rules file firestore.rules compiled successfully 
+[debug] [2026-12-02T11:14:29.032Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:29.033Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:29.033Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/flickoraai/sites/flickoraai [none]
+[debug] [2026-12-02T11:14:30.295Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/flickoraai/sites/flickoraai 200
+[debug] [2026-12-02T11:14:30.296Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/flickoraai/sites/flickoraai {"name":"projects/flickoraai/sites/flickoraai","defaultUrl":"https://flickoraai.web.app","appId":"1:610558675486:web:596ba352b0cd216f9bfc0f","type":"DEFAULT_SITE"}
+[debug] [2026-12-02T11:14:30.299Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:30.300Z] Checked if tokens are valid: true, expires at: 1796211997101
+[debug] [2026-12-02T11:14:30.301Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/flickoraai/sites/flickoraai/versions [none]
+[debug] [2026-12-02T11:14:30.301Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/flickoraai/sites/flickoraai/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}

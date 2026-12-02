@@ -275,7 +275,7 @@ const AiAssistantPage = () => {
           {/* Left: AI Search Box */}
           <div className="lg:col-span-6 bg-[#141518] border border-[#24262b] rounded-xl p-4 sm:p-6 lg:p-7 flex flex-col justify-center space-y-4 sm:space-y-5">
             <div>
-              <h1 className="font-cinema text-3xl sm:text-4xl text-[#f4f4f5] leading-[1.1] tracking-normal">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f4f4f5] leading-tight tracking-tight">
                 {t.aiPage.title}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-[#9ca3af] leading-relaxed">
@@ -412,91 +412,79 @@ const AiAssistantPage = () => {
         </section>
 
         {/* Full-Width Film Screening Shelf */}
-        <section className="space-y-6">
-          {/* Underline Title Filter Tabs */}
-          {!isLoading && recommendedTitles.length > 0 && (
-            <div className="border-b border-[#24262b] pb-3 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
-              <div className="flex items-center gap-x-4 sm:gap-x-5 gap-y-2 overflow-x-auto no-scrollbar max-w-full">
-                <button
-                  type="button"
-                  onClick={() => setSelectedTitle(null)}
-                  className={`text-xs sm:text-sm pb-3 -mb-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    selectedTitle === null
-                      ? "border-[#e85d3f] text-[#f4f4f5] font-semibold"
-                      : "border-transparent text-[#9ca3af] hover:text-[#f4f4f5]"
-                  }`}
-                >
-                  {t.aiPage.allResults}
-                </button>
+        {(isLoading || recommendedTitles.length > 0 || visibleMovies.length > 0) && (
+          <section className="space-y-6">
+            {/* Underline Title Filter Tabs */}
+            {!isLoading && recommendedTitles.length > 0 && (
+              <div className="border-b border-[#24262b] pb-3 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-x-4 sm:gap-x-5 gap-y-2 overflow-x-auto no-scrollbar max-w-full">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTitle(null)}
+                    className={`text-xs sm:text-sm pb-3 -mb-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      selectedTitle === null
+                        ? "border-[#e85d3f] text-[#f4f4f5] font-semibold"
+                        : "border-transparent text-[#9ca3af] hover:text-[#f4f4f5]"
+                    }`}
+                  >
+                    {t.aiPage.allResults}
+                  </button>
 
-                {recommendedTitles.map((title) => {
-                  const isSelected = selectedTitle === title;
-                  return (
-                    <button
-                      key={title}
-                      type="button"
-                      onClick={() =>
-                        setSelectedTitle((prev) =>
-                          prev === title ? null : title
-                        )
-                      }
-                      className={`text-xs sm:text-sm pb-3 -mb-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                        isSelected
-                          ? "border-[#e85d3f] text-[#f4f4f5] font-semibold"
-                          : "border-transparent text-[#9ca3af] hover:text-[#f4f4f5]"
-                      }`}
-                    >
-                      {title}
-                    </button>
-                  );
-                })}
-              </div>
+                  {recommendedTitles.map((title) => {
+                    const isSelected = selectedTitle === title;
+                    return (
+                      <button
+                        key={title}
+                        type="button"
+                        onClick={() =>
+                          setSelectedTitle((prev) =>
+                            prev === title ? null : title
+                          )
+                        }
+                        className={`text-xs sm:text-sm pb-3 -mb-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          isSelected
+                            ? "border-[#e85d3f] text-[#f4f4f5] font-semibold"
+                            : "border-transparent text-[#9ca3af] hover:text-[#f4f4f5]"
+                        }`}
+                      >
+                        {title}
+                      </button>
+                    );
+                  })}
+                </div>
 
-              <span className="text-xs text-[#9ca3af] shrink-0">
-                {visibleMovies.length}{" "}
-                {visibleMovies.length === 1 ? "film" : "films"}
-              </span>
-            </div>
-          )}
-
-          {/* Loading Shimmers */}
-          {isLoading && (
-            <div className="flex flex-wrap gap-3.5 sm:gap-4 md:gap-5 justify-center">
-              {Array.from({ length: 8 }).map((_, idx) => (
-                <MovieCardShimmer key={idx} />
-              ))}
-            </div>
-          )}
-
-          {/* Movie Posters Grid */}
-          {!isLoading && visibleMovies.length > 0 && (
-            <div className="flex flex-wrap gap-3.5 sm:gap-4 md:gap-5 justify-center">
-              {visibleMovies.map((movie) => (
-                <MovieCards
-                  key={movie.id}
-                  posterPath={movie.poster_path}
-                  title={movie.title || movie.original_title}
-                  rating={movie.vote_average}
-                  showMetaBelow
-                />
-              ))}
-            </div>
-          )}
-
-          {/* Quiet Idle State */}
-          {!isLoading &&
-            recommendedTitles.length === 0 &&
-            visibleMovies.length === 0 && (
-              <div className="border border-dashed border-[#24262b] bg-[#141518]/50 rounded-xl px-6 py-16 text-center">
-                <p className="font-cinema text-2xl text-[#f4f4f5]">
-                  {t.aiPage.title}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-[#9ca3af] max-w-md mx-auto">
-                  {t.aiPage.description}
-                </p>
+                <span className="text-xs text-[#9ca3af] shrink-0">
+                  {visibleMovies.length}{" "}
+                  {visibleMovies.length === 1 ? "film" : "films"}
+                </span>
               </div>
             )}
-        </section>
+
+            {/* Loading Shimmers */}
+            {isLoading && (
+              <div className="flex flex-wrap gap-3.5 sm:gap-4 md:gap-5 justify-center">
+                {Array.from({ length: 8 }).map((_, idx) => (
+                  <MovieCardShimmer key={idx} />
+                ))}
+              </div>
+            )}
+
+            {/* Movie Posters Grid */}
+            {!isLoading && visibleMovies.length > 0 && (
+              <div className="flex flex-wrap gap-3.5 sm:gap-4 md:gap-5 justify-center">
+                {visibleMovies.map((movie) => (
+                  <MovieCards
+                    key={movie.id}
+                    posterPath={movie.poster_path}
+                    title={movie.title || movie.original_title}
+                    rating={movie.vote_average}
+                    showMetaBelow
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </div>
   );

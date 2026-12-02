@@ -13,10 +13,10 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
   return (
-    <div className="relative z-10 flex flex-col justify-center items-start text-left h-full px-11 sm:px-14 md:px-16 py-6 sm:py-10 bg-gradient-to-r from-[#0b0c0e]/90 via-[#0b0c0e]/60 via-45% to-transparent max-w-full select-none">
-      <div className="max-w-md lg:max-w-lg flex flex-col items-start">
-        {/* Featured Movie Label */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141518]/80 border border-[#24262b] text-[11px] uppercase tracking-wider font-medium text-[#9ca3af] mb-3 backdrop-blur-sm">
+    <div className="relative z-10 flex flex-col justify-center items-center text-center sm:items-start sm:text-left h-full px-5 sm:px-14 md:px-16 pt-6 pb-14 sm:py-10 max-w-full select-none">
+      <div className="max-w-md lg:max-w-lg flex flex-col items-center sm:items-start">
+        {/* Featured Movie Label (hidden on mobile phones) */}
+        <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141518]/80 border border-[#24262b] text-[11px] uppercase tracking-wider font-medium text-[#9ca3af] mb-3 backdrop-blur-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-[#e85d3f]" />
           <span>{t.home.featuredMovie}</span>
         </div>
@@ -28,7 +28,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
           <img
             src={`https://image.tmdb.org/t/p/w500${movieLogo}`}
             alt={title}
-            className="max-h-14 sm:max-h-20 md:max-h-24 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[340px] object-contain object-left drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] transition-opacity duration-500"
+            className="max-h-14 sm:max-h-20 md:max-h-24 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[340px] object-contain object-center sm:object-left drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] transition-opacity duration-500"
           />
         ) : (
           <h1 className="font-cinema text-2xl sm:text-4xl md:text-5xl text-[#f4f4f5] leading-tight">
@@ -57,13 +57,13 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
           </div>
         )}
 
-        {/* Movie Overview / Synopsis */}
-        <p className="mt-2.5 text-xs sm:text-sm text-[#d1d5db] font-normal leading-relaxed line-clamp-2 max-w-md">
+        {/* Movie Overview / Synopsis (hidden on mobile phones) */}
+        <p className="hidden sm:block mt-2.5 text-xs sm:text-sm text-[#d1d5db] font-normal leading-relaxed line-clamp-2 max-w-md">
           {overview}
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-5">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 mt-5">
           <button
             type="button"
             className="group flex items-center justify-center gap-2 bg-[#f4f4f5] hover:bg-white text-[#0b0c0e] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm transition-opacity cursor-pointer select-none"

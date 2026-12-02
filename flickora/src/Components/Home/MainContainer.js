@@ -40,7 +40,7 @@ const MainContainer = () => {
   const activeDot = currentIndex % totalDots;
 
   return (
-    <div className="relative w-full min-h-[340px] sm:min-h-[440px] md:min-h-[480px] lg:h-[560px] xl:h-[600px] rounded-xl overflow-hidden border border-[#24262b] bg-[#0b0c0e]">
+    <div className="relative flex flex-col justify-center w-full min-h-[290px] sm:min-h-[440px] md:min-h-[480px] lg:h-[560px] xl:h-[600px] rounded-xl overflow-hidden border border-[#24262b] bg-[#0b0c0e]">
       <VideoBackground
         movieId={id}
         backdropPath={backdrop_path}
@@ -58,7 +58,7 @@ const MainContainer = () => {
         type="button"
         onClick={handlePrev}
         aria-label="Previous movie"
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#141518]/80 hover:bg-[#1a1c20] border border-[#24262b] hover:border-[#4b5563] flex items-center justify-center text-[#9ca3af] hover:text-[#f4f4f5] backdrop-blur-sm transition-colors cursor-pointer"
+        className="absolute bottom-3 right-12 sm:bottom-auto sm:right-auto sm:left-4 sm:top-1/2 sm:-translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#141518]/85 hover:bg-[#1a1c20] border border-[#24262b] hover:border-[#4b5563] flex items-center justify-center text-[#9ca3af] hover:text-[#f4f4f5] backdrop-blur-sm transition-colors cursor-pointer"
       >
         <svg
           className="w-4 h-4"
@@ -80,7 +80,7 @@ const MainContainer = () => {
         type="button"
         onClick={handleNext}
         aria-label="Next movie"
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#141518]/80 hover:bg-[#1a1c20] border border-[#24262b] hover:border-[#4b5563] flex items-center justify-center text-[#9ca3af] hover:text-[#f4f4f5] backdrop-blur-sm transition-colors cursor-pointer"
+        className="absolute bottom-3 right-3 sm:bottom-auto sm:right-4 sm:top-1/2 sm:-translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#141518]/85 hover:bg-[#1a1c20] border border-[#24262b] hover:border-[#4b5563] flex items-center justify-center text-[#9ca3af] hover:text-[#f4f4f5] backdrop-blur-sm transition-colors cursor-pointer"
       >
         <svg
           className="w-4 h-4"
