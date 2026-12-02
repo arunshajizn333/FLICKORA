@@ -10,20 +10,21 @@ const SecondaryContainer = () => {
   const t = lang[pageLanguage] || lang.en;
 
   const sections = [
-    { key: "nowPlaying", title: t.home.nowPlaying, data: movies?.nowPlayingMovies },
+    { key: "nowPlaying", title: t.home.nowPlaying, data: movies?.nowPlayingMovies, variant: "landscape" },
     { key: "popular", title: t.home.popular, data: movies?.popularMovies },
     { key: "topRated", title: t.home.topRated, data: movies?.topRatedMovies },
     { key: "upcoming", title: t.home.upcoming, data: movies?.upcomingMovies },
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-9">
       {sections.map((section) =>
         section.data ? (
           <MovieLists
             key={section.key}
             title={section.title}
             movies={section.data}
+            variant={section.variant}
           />
         ) : (
           <MovieListShimmer key={section.key} />

@@ -40,7 +40,7 @@ const MainContainer = () => {
   const activeDot = currentIndex % totalDots;
 
   return (
-    <div className="relative w-full h-full min-h-[360px] sm:min-h-[380px] lg:min-h-0 lg:aspect-video rounded-xl overflow-hidden border border-[#1e2430] shadow-[0_20px_50px_rgba(0,0,0,0.6)] bg-[#0b0e14]">
+    <div className="relative w-full min-h-[340px] sm:min-h-[440px] md:min-h-[480px] lg:h-[560px] xl:h-[600px] rounded-xl overflow-hidden border border-[#24262b] bg-[#0b0c0e]">
       <VideoBackground
         movieId={id}
         backdropPath={backdrop_path}
@@ -58,7 +58,7 @@ const MainContainer = () => {
         type="button"
         onClick={handlePrev}
         aria-label="Previous movie"
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-sm transition-all cursor-pointer"
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#141518]/80 hover:bg-[#1a1c20] border border-[#24262b] hover:border-[#4b5563] flex items-center justify-center text-[#9ca3af] hover:text-[#f4f4f5] backdrop-blur-sm transition-colors cursor-pointer"
       >
         <svg
           className="w-4 h-4"
@@ -80,7 +80,7 @@ const MainContainer = () => {
         type="button"
         onClick={handleNext}
         aria-label="Next movie"
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-sm transition-all cursor-pointer"
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#141518]/80 hover:bg-[#1a1c20] border border-[#24262b] hover:border-[#4b5563] flex items-center justify-center text-[#9ca3af] hover:text-[#f4f4f5] backdrop-blur-sm transition-colors cursor-pointer"
       >
         <svg
           className="w-4 h-4"
@@ -98,12 +98,12 @@ const MainContainer = () => {
       </button>
 
       {/* Bottom-left Carousel Dots */}
-      <div className="absolute bottom-4 left-10 sm:left-14 z-20 flex items-center gap-1.5">
+      <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-14 md:left-16 z-20 flex items-center gap-1.5">
         {Array.from({ length: totalDots }).map((_, idx) => (
           <span
             key={idx}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              idx === activeDot ? "w-5 bg-[#0ea5e9]" : "w-1.5 bg-[#f1f5f9]/30"
+              idx === activeDot ? "w-5 bg-[#e85d3f]" : "w-1.5 bg-[#f4f4f5]/25"
             }`}
           />
         ))}

@@ -8,23 +8,19 @@ const Home = () => {
   useHomeMovies();
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto text-[#f1f5f9] overflow-x-clip">
-      {/* Top Hero Grid: Featured Carousel (8 cols) + Flickora AI Card (4 cols) */}
+    <div className="flickora-home w-full max-w-[1600px] mx-auto text-[#f4f4f5] overflow-x-clip">
       <section className="w-full px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          <div className="lg:col-span-8">
-            <MainContainer />
-          </div>
-          <div className="lg:col-span-4">
-            <AIComponent />
-          </div>
-        </div>
+        <MainContainer />
       </section>
 
-      {/* Movie Lists */}
-      <section className="relative z-20 px-3 sm:px-6 lg:px-8 mt-7 sm:mt-8 pb-12">
+      <section className="relative z-20 px-3 sm:px-6 lg:px-8 mt-8 sm:mt-10 pb-12">
         <SecondaryContainer />
       </section>
+
+      {/* Fixed Translucent Flickora AI Dialog (Pinned Bottom-Right across Homepage) */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+        <AIComponent />
+      </div>
     </div>
   );
 };

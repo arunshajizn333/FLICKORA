@@ -13,17 +13,17 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
   return (
-    <div className="relative z-10 flex flex-col justify-center h-full px-11 sm:px-14 md:px-16 py-8 sm:py-6 bg-gradient-to-r from-[#0b0e14]/95 via-[#0b0e14]/75 via-55% sm:via-45% to-transparent max-w-full select-none">
-      <div className="max-w-md lg:max-w-lg">
-        {/* Featured Movie Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#131720]/85 border border-[#1e2430] text-[11px] sm:text-xs font-medium text-[#f1f5f9] mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
+    <div className="relative z-10 flex flex-col justify-center items-start text-left h-full px-11 sm:px-14 md:px-16 py-6 sm:py-10 bg-gradient-to-r from-[#0b0c0e]/90 via-[#0b0c0e]/60 via-45% to-transparent max-w-full select-none">
+      <div className="max-w-md lg:max-w-lg flex flex-col items-start">
+        {/* Featured Movie Label */}
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141518]/80 border border-[#24262b] text-[11px] uppercase tracking-wider font-medium text-[#9ca3af] mb-3 backdrop-blur-sm">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#e85d3f]" />
           <span>{t.home.featuredMovie}</span>
         </div>
 
         {/* Shimmer while logo loads -> Official Movie Logo -> Fallback Title Text */}
         {isLogoLoading ? (
-          <div className="h-10 sm:h-14 md:h-16 w-48 sm:w-64 bg-[#1e2430] rounded-md animate-pulse" />
+          <div className="h-10 sm:h-14 md:h-16 w-48 sm:w-64 bg-[#24262b] rounded-md animate-pulse" />
         ) : movieLogo ? (
           <img
             src={`https://image.tmdb.org/t/p/w500${movieLogo}`}
@@ -31,23 +31,23 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
             className="max-h-14 sm:max-h-20 md:max-h-24 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[340px] object-contain object-left drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] transition-opacity duration-500"
           />
         ) : (
-          <h1 className="font-cinema text-3xl sm:text-4xl md:text-5xl text-[#f1f5f9] drop-shadow-2xl leading-tight">
+          <h1 className="font-cinema text-2xl sm:text-4xl md:text-5xl text-[#f4f4f5] leading-tight">
             {title}
           </h1>
         )}
 
         {/* Metadata Row (Year • Rating ★) */}
         {(releaseYear || formattedRating) && (
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-300 font-medium mt-2.5">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#d1d5db] font-medium mt-2.5">
             {releaseYear && <span>{releaseYear}</span>}
             {releaseYear && formattedRating && (
-              <span className="text-gray-500">•</span>
+              <span className="text-[#6b7280]">•</span>
             )}
             {formattedRating && (
-              <span className="inline-flex items-center gap-1 text-gray-200">
+              <span className="inline-flex items-center gap-1 text-[#f4f4f5]">
                 <span>{formattedRating}</span>
                 <svg
-                  className="w-3.5 h-3.5 text-amber-400 fill-current"
+                  className="w-3.5 h-3.5 text-[#e85d3f] fill-current"
                   viewBox="0 0 24 24"
                 >
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -58,15 +58,15 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
         )}
 
         {/* Movie Overview / Synopsis */}
-        <p className="mt-2.5 text-xs sm:text-sm text-gray-300/95 font-normal leading-relaxed line-clamp-2 drop-shadow-md">
+        <p className="mt-2.5 text-xs sm:text-sm text-[#d1d5db] font-normal leading-relaxed line-clamp-2 max-w-md">
           {overview}
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-4 sm:mt-5">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-5">
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-gradient-to-r from-[#0ea5e9] to-[#0284c7] hover:from-[#38bdf8] hover:to-[#0ea5e9] text-white font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm transition-all cursor-pointer select-none shadow-[0_4px_16px_rgba(2,132,199,0.35)]"
+            className="group flex items-center justify-center gap-2 bg-[#f4f4f5] hover:bg-white text-[#0b0c0e] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm transition-opacity cursor-pointer select-none"
           >
             <svg
               className="w-3.5 h-3.5 fill-current transition-transform group-hover:scale-110"
@@ -79,7 +79,7 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
 
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-[#131720]/85 hover:bg-[#1a202c] text-[#f1f5f9] font-medium px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm border border-[#1e2430] transition-colors cursor-pointer select-none"
+            className="group flex items-center justify-center gap-2 bg-[#141518]/90 hover:bg-[#1a1c20] text-[#f4f4f5] font-medium px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm border border-[#24262b] hover:border-[#4b5563] transition-colors cursor-pointer select-none"
           >
             <svg
               className="w-4 h-4 transition-transform group-hover:scale-110"

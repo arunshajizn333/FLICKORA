@@ -148,7 +148,7 @@ const VideoBackground = ({ movieId, backdropPath, title }) => {
   }, [trailerKey]);
 
   return (
-    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none bg-[#0b0e14]">
+    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none bg-[#0b0c0e]">
       {/* High-res TMDB Backdrop (shown first, and as fallback if no trailer is available) */}
       {backdropPath && (
         <img
@@ -169,7 +169,7 @@ const VideoBackground = ({ movieId, backdropPath, title }) => {
       )}
 
       {/* Bottom subtle gradient for card edge & pagination dots */}
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090914]/90 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0c0e]/95 via-transparent to-transparent pointer-events-none" />
     </div>
   );
 };

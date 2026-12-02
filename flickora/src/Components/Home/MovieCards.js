@@ -2,57 +2,116 @@ import React, { useState } from "react";
 import { TMDB_IMG_CDN_URL } from "../../utils/constants";
 import MovieCardShimmer from "../shimmers/MovieCardShimmer";
 
-const MovieCards = ({ posterPath, title, rating, allowNoPoster = false }) => {
-  const [isLoaded, setIsLoaded] = useState(!posterPath);
+const MovieCards = ({
+  posterPath,
+  backdropPath,
+  title,
+  rating,
+  allowNoPoster = false,
+  variant = "poster",
+  showMetaBelow = false,
+}) => {
+  const isLandscape = variant === "landscape";
+  const imagePath = isLandscape ? backdropPath || posterPath : posterPath;
+  const [isLoaded, setIsLoaded] = useState(!imagePath);
 
-  if (!posterPath && !allowNoPoster) return null;
+  if (!imagePath && !allowNoPoster) return null;
 
   const formattedRating =
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
-  return (
-    <div className="group relative w-[132px] sm:w-44 md:w-48 shrink-0 aspect-[2/3] rounded-lg overflow-hidden bg-[#131720] border border-[#1e2430] hover:border-[#0ea5e9]/70 transition-colors duration-300 shadow-lg cursor-pointer">
-      {!isLoaded && (
-        <MovieCardShimmer className="absolute inset-0 !w-full !h-full !border-0" />
-      )}
+  if (isLandscape) {
+    return (
+      <div className="group w-[200px] sm:w-[250px] md:w-[280px] shrink-0 cursor-pointer">
+        <div className="relative aspect-video rounded-lg overflow-hidden bg-[#141518] border border-[#24262b] group-hover:border-[#4b5563] transition-colors duration-200">
+          {!isLoaded && (
+            <MovieCardShimmer className="absolute inset-0 !w-full !h-full !aspect-video !border-0" />
+          )}
+          {imagePath ? (
+            <img
+              src={`https://image.tmdb.org/t/p/w780${imagePath}`}
+              alt={title || "Movie still"}
+              loading="lazy"
+              onLoad={() => setIsLoaded(true)}
+              onError={() => setIsLoaded(true)}
+              className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                isLoaded ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center p-3 text-center text-xs text-[#9ca3af]">
+              {title || "Untitled"}
+            </div>
+          )}
+        </div>
+        {title && (
+          <p className="mt-2 text-xs sm:text-sm font-medium text-[#f4f4f5] truncate">
+            {title}
+          </p>
+        )}
+      </div>
+    );
+  }
 
-      {posterPath ? (
-        <img
-          src={`${TMDB_IMG_CDN_URL}${posterPath}`}
-          alt={title || "Movie poster"}
-          loading="lazy"
-          onLoad={() => setIsLoaded(true)}
-          onError={() => setIsLoaded(true)}
-          className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
-            isLoaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#131720]">
-          <span className="text-xs sm:text-sm font-semibold text-[#f1f5f9] line-clamp-3">
-            {title || "Untitled"}
-          </span>
+  return (
+    <div className="group w-[138px] sm:w-44 md:w-48 shrink-0 cursor-pointer">
+      <div className="relative aspect-[2/3] rounded-lg overflow-hidden bg-[#141518] border border-[#24262b] group-hover:border-[#4b5563] transition-all duration-200 group-hover:-translate-y-0.5">
+        {!isLoaded && (
+          <MovieCardShimmer className="absolute inset-0 !w-full !h-full !border-0" />
+        )}
+
+        {imagePath ? (
+          <img
+            src={`${TMDB_IMG_CDN_URL}${imagePath}`}
+            alt={title || "Movie poster"}
+            loading="lazy"
+            onLoad={() => setIsLoaded(true)}
+            onError={() => setIsLoaded(true)}
+            className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+              isLoaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#141518]">
+            <span className="text-xs sm:text-sm font-semibold text-[#f4f4f5] line-clamp-3">
+              {title || "Untitled"}
+            </span>
+            {formattedRating && (
+              <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-[#9ca3af] font-medium">
+                <span className="text-[#e85d3f]">★</span> {formattedRating}
+              </span>
+            )}
+          </div>
+        )}
+
+        {!showMetaBelow && (
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0e]/90 via-[#0b0c0e]/25 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-2.5 sm:p-3">
+            {title && (
+              <p className="text-xs sm:text-sm font-semibold text-[#f4f4f5] line-clamp-2 leading-snug">
+                {title}
+              </p>
+            )}
+            {formattedRating && (
+              <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#d1d5db] font-medium">
+                <span className="text-[#e85d3f]">★</span> {formattedRating}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+
+      {showMetaBelow && (title || formattedRating) && (
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <p className="text-xs sm:text-sm font-medium text-[#f4f4f5] truncate">
+            {title}
+          </p>
           {formattedRating && (
-            <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-amber-400 font-medium">
-              ★ {formattedRating}
+            <span className="inline-flex items-center gap-1 text-[11px] text-[#9ca3af] shrink-0">
+              <span className="text-[#e85d3f]">★</span> {formattedRating}
             </span>
           )}
         </div>
       )}
-
-      {/* Title & rating overlay (visible on touch/mobile, hover-revealed on sm+) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-3">
-        {title && (
-          <p className="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">
-            {title}
-          </p>
-        )}
-        {formattedRating && (
-          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-amber-400 font-medium">
-            ★ {formattedRating}
-          </span>
-        )}
-      </div>
     </div>
   );
 };
