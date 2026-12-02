@@ -19,6 +19,7 @@ const MovieLists = ({ title, movies, variant = "poster" }) => {
         {movies.map((movie) => (
           <MovieCards
             key={movie.id}
+            movieId={movie.id}
             posterPath={movie.poster_path}
             backdropPath={movie.backdrop_path}
             title={movie.title || movie.original_title}

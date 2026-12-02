@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { TMDB_IMG_CDN_URL } from "../../utils/constants";
 import MovieCardShimmer from "../shimmers/MovieCardShimmer";
+import { useNavigate } from "react-router-dom";
 
 const MovieCards = ({
+  movieId,
   posterPath,
   backdropPath,
   title,
@@ -14,15 +16,22 @@ const MovieCards = ({
   const isLandscape = variant === "landscape";
   const imagePath = isLandscape ? backdropPath || posterPath : posterPath;
   const [isLoaded, setIsLoaded] = useState(!imagePath);
+  const navigate = useNavigate();
 
   if (!imagePath && !allowNoPoster) return null;
+
+ const handleClick = (movieId) => {
+  navigate(`/MovieDetails/${movieId}`);
+};
 
   const formattedRating =
     typeof rating === "number" && rating > 0 ? rating.toFixed(1) : null;
 
+    
+
   if (isLandscape) {
     return (
-      <div className="group w-[200px] sm:w-[250px] md:w-[280px] shrink-0 cursor-pointer">
+      <div className="group w-[200px] sm:w-[250px] md:w-[280px] shrink-0 cursor-pointer" >
         <div className="relative aspect-video rounded-lg overflow-hidden bg-[#141518] border border-[#24262b] group-hover:border-[#4b5563] transition-colors duration-200">
           {!isLoaded && (
             <MovieCardShimmer className="absolute inset-0 !w-full !h-full !aspect-video !border-0" />
@@ -54,7 +63,7 @@ const MovieCards = ({
   }
 
   return (
-    <div className="group w-[138px] sm:w-44 md:w-48 shrink-0 cursor-pointer">
+    <div className="group w-[138px] sm:w-44 md:w-48 shrink-0 cursor-pointer" onClick={()=>handleClick(movieId)}>
       <div className="relative aspect-[2/3] rounded-lg overflow-hidden bg-[#141518] border border-[#24262b] group-hover:border-[#4b5563] transition-all duration-200 group-hover:-translate-y-0.5">
         {!isLoaded && (
           <MovieCardShimmer className="absolute inset-0 !w-full !h-full !border-0" />

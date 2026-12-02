@@ -71,20 +71,10 @@ const Header = () => {
       path: "/Home"
     },
     {
-      id: 'Explore',
-      name: t.nav.explore,
-      path: "/Home"
-    },
-    {
       id: 'AI Assistant',
       name: t.nav.aiAssistant,
       isAi: true,
       path: "/AiAssistant"
-    },
-    {
-      id: 'Actors',
-      name: t.nav.actors,
-      path: "/Home"
     },
     {
       id: 'My Watchlist',
