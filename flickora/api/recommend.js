@@ -70,6 +70,67 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:3000",
 ]);
 
+const getOpenAiTitles = async (prompt, apiKey) => {
+  const aiRes = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      input: prompt,
+      max_output_tokens: 120,
+      store: false,
+    }),
+  });
+
+  if (!aiRes.ok) {
+    const error = new Error("OpenAI request failed.");
+    error.status = aiRes.status;
+    throw error;
+  }
+
+  const data = await aiRes.json();
+
+  const outputText =
+    data?.output_text ||
+    data?.output?.[0]?.content?.[0]?.text ||
+    "";
+
+  return parseMovieTitles(outputText);
+};
+
+const getGeminiTitles = async (prompt, apiKey) => {
+  const aiRes = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+      apiKey
+    )}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: 120 },
+      }),
+    }
+  );
+
+  if (!aiRes.ok) {
+    const error = new Error("Gemini request failed.");
+    error.status = aiRes.status;
+    throw error;
+  }
+
+  const data = await aiRes.json();
+  const outputText =
+    data?.candidates?.[0]?.content?.parts
+      ?.map((part) => part?.text || "")
+      .join(" ") || "";
+
+  return parseMovieTitles(outputText);
+};
+
 export default async function handler(req, res) {
   const origin = req.headers.origin;
   if (origin && ALLOWED_ORIGINS.has(origin)) {
@@ -124,7 +185,8 @@ export default async function handler(req, res) {
   }
 
   const openAiKey = (process.env.OPENAI_API_KEY || "").trim();
-  if (!openAiKey) {
+  const geminiKey = (process.env.GEMINI_API_KEY || "").trim();
+  if (!openAiKey && !geminiKey) {
     return res.status(500).json({ error: "AI service is not configured." });
   }
 
@@ -135,44 +197,38 @@ Return only the 5 movie titles on one line, separated by a comma and a space.
 Do not include numbering, years, explanations, or introductory text.
 User request: ${JSON.stringify(trimmedQuery)}`;
 
-  try {
-    const aiRes = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${openAiKey}`,
-      },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        input: prompt,
-        max_output_tokens: 120,
-        store: false,
-      }),
-    });
+  let lastError = null;
 
-    if (!aiRes.ok) {
-      const errText = await aiRes.text().catch(() => "");
-      console.error("OpenAI upstream error:", aiRes.status, errText);
-      return res.status(502).json({
-        error:
-          aiRes.status === 401
-            ? "OpenAI API key is invalid or expired."
-            : aiRes.status === 429
-            ? "OpenAI quota exceeded. Please try again later."
-            : "Upstream AI request failed.",
-      });
+  if (openAiKey) {
+    try {
+      const titles = await getOpenAiTitles(prompt, openAiKey);
+      if (titles.length > 0) {
+        return res.status(200).json({ titles });
+      }
+      console.warn("OpenAI returned empty titles; falling back to Gemini.");
+    } catch (err) {
+      lastError = err;
+      console.error("OpenAI failed, falling back to Gemini:", err?.status || err?.message);
     }
-
-    const data = await aiRes.json();
-    const outputText =
-      data?.output_text ||
-      data?.output?.[0]?.content?.[0]?.text ||
-      "";
-
-    const titles = parseMovieTitles(outputText);
-    return res.status(200).json({ titles });
-  } catch (err) {
-    console.error("OpenAI proxy error:", err?.message || err);
-    return res.status(500).json({ error: "Failed to generate recommendations." });
   }
+
+  if (geminiKey) {
+    try {
+      const titles = await getGeminiTitles(prompt, geminiKey);
+      if (titles.length > 0) {
+        return res.status(200).json({ titles });
+      }
+    } catch (err) {
+      lastError = err;
+      console.error("Gemini fallback failed:", err?.status || err?.message);
+    }
+  }
+
+  const status = lastError?.status === 429 ? 429 : 502;
+  return res.status(status).json({
+    error:
+      status === 429
+        ? "AI quota exceeded. Please try again later."
+        : "Failed to generate recommendations.",
+  });
 }
