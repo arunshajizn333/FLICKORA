@@ -111,7 +111,10 @@ const getGeminiTitles = async (prompt, apiKey) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 120 },
+        generationConfig: {
+          maxOutputTokens: 200,
+          thinkingConfig: { thinkingBudget: 0 },
+        },
       }),
     }
   );
@@ -198,16 +201,22 @@ Do not include numbering, years, explanations, or introductory text.
 User request: ${JSON.stringify(trimmedQuery)}`;
 
   let lastError = null;
+  const providerStatus = {
+    openai: openAiKey ? "pending" : "missing_key",
+    gemini: geminiKey ? "pending" : "missing_key",
+  };
 
   if (openAiKey) {
     try {
       const titles = await getOpenAiTitles(prompt, openAiKey);
       if (titles.length > 0) {
-        return res.status(200).json({ titles });
+        return res.status(200).json({ titles, provider: "openai" });
       }
+      providerStatus.openai = "empty";
       console.warn("OpenAI returned empty titles; falling back to Gemini.");
     } catch (err) {
       lastError = err;
+      providerStatus.openai = err?.status || "error";
       console.error("OpenAI failed, falling back to Gemini:", err?.status || err?.message);
     }
   }
@@ -216,10 +225,12 @@ User request: ${JSON.stringify(trimmedQuery)}`;
     try {
       const titles = await getGeminiTitles(prompt, geminiKey);
       if (titles.length > 0) {
-        return res.status(200).json({ titles });
+        return res.status(200).json({ titles, provider: "gemini" });
       }
+      providerStatus.gemini = "empty";
     } catch (err) {
       lastError = err;
+      providerStatus.gemini = err?.status || "error";
       console.error("Gemini fallback failed:", err?.status || err?.message);
     }
   }
@@ -230,5 +241,6 @@ User request: ${JSON.stringify(trimmedQuery)}`;
       status === 429
         ? "AI quota exceeded. Please try again later."
         : "Failed to generate recommendations.",
+    providerStatus,
   });
 }

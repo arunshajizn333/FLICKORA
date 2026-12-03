@@ -8,6 +8,12 @@ import MovieCards from "../components/MovieCard";
 
 const mockNavigate = jest.fn();
 
+jest.mock("../../../shared/config/firebase", () => ({
+  auth: { currentUser: null },
+  db: {},
+  googleProvider: {},
+}));
+
 jest.mock(
   "react-router-dom",
   () => ({
