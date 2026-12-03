@@ -102,50 +102,82 @@ const getOpenAiTitles = async (prompt, apiKey) => {
 };
 
 const GEMINI_MODELS = [
-  "gemini-2.0-flash",
   "gemini-2.5-flash",
-  "gemini-1.5-flash-latest",
+  "gemini-2.0-flash",
+  "gemini-flash-latest",
+  "gemini-1.5-flash",
 ];
+
+const discoverGeminiModel = async (apiKey) => {
+  const res = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models",
+    { headers: { "x-goog-api-key": apiKey } }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  const models = Array.isArray(data?.models) ? data.models : [];
+  const supported = models.filter((m) =>
+    m?.supportedGenerationMethods?.includes("generateContent")
+  );
+  const preferred =
+    supported.find((m) => m.name?.includes("flash")) || supported[0];
+  return preferred?.name?.replace(/^models\//, "") || null;
+};
+
+const callGeminiModel = async (model, prompt, apiKey) => {
+  const generationConfig = { maxOutputTokens: 200 };
+  if (model.includes("2.5")) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
+  const aiRes = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig,
+      }),
+    }
+  );
+
+  if (!aiRes.ok) {
+    const errText = await aiRes.text().catch(() => "");
+    console.error(`Gemini (${model}) error:`, aiRes.status, errText);
+    const error = new Error(`Gemini (${model}) request failed.`);
+    error.status = aiRes.status;
+    throw error;
+  }
+
+  const data = await aiRes.json();
+  const outputText =
+    data?.candidates?.[0]?.content?.parts
+      ?.map((part) => part?.text || "")
+      .join(" ") || "";
+
+  return parseMovieTitles(outputText);
+};
 
 const getGeminiTitles = async (prompt, apiKey) => {
   let lastError = null;
 
   for (const model of GEMINI_MODELS) {
-    const generationConfig = { maxOutputTokens: 200 };
-    if (model.includes("2.5")) {
-      generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    try {
+      return await callGeminiModel(model, prompt, apiKey);
+    } catch (err) {
+      lastError = err;
+      if (err?.status === 404) continue;
+      throw err;
     }
+  }
 
-    const aiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig,
-        }),
-      }
-    );
-
-    if (!aiRes.ok) {
-      const error = new Error(`Gemini (${model}) request failed.`);
-      error.status = aiRes.status;
-      lastError = error;
-      if (aiRes.status === 404) continue;
-      throw error;
-    }
-
-    const data = await aiRes.json();
-    const outputText =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((part) => part?.text || "")
-        .join(" ") || "";
-
-    return parseMovieTitles(outputText);
+  const discovered = await discoverGeminiModel(apiKey);
+  if (discovered) {
+    return await callGeminiModel(discovered, prompt, apiKey);
   }
 
   throw lastError || new Error("Gemini request failed.");
