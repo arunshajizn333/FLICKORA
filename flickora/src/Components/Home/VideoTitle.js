@@ -1,10 +1,22 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import lang from "../../utils/languageConstants";
+import useWatchlist from "../../hooks/useWatchlist";
 
-const VideoTitle = ({ title, overview, releaseDate, rating }) => {
+const VideoTitle = ({
+  movieId,
+  title,
+  overview,
+  releaseDate,
+  rating,
+  posterPath,
+  backdropPath,
+}) => {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { isInWatchlist, toggleWatchlist } = useWatchlist();
+  const inWatchlist = isInWatchlist(movieId);
   const isMoviePage =
     pathname.toLowerCase().startsWith("/moviedetails/") ||
     pathname.toLowerCase().startsWith("/moviepage/");
@@ -71,37 +83,76 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 mt-5">
-          <button
-            type="button"
-            className="group flex items-center justify-center gap-2 bg-[#f4f4f5] hover:bg-white text-[#0b0c0e] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm transition-opacity cursor-pointer select-none"
-          >
-            <svg
-              className="w-3.5 h-3.5 fill-current transition-transform group-hover:scale-110"
-              viewBox="0 0 24 24"
+          {!isMoviePage && (
+            <button
+              type="button"
+              onClick={() => movieId && navigate(`/MovieDetails/${movieId}`)}
+              className="group flex items-center justify-center gap-2 bg-[#f4f4f5] hover:bg-white text-[#0b0c0e] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm transition-opacity cursor-pointer select-none"
             >
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span>{t.home.watchDetails}</span>
-          </button>
+              <svg
+                className="w-3.5 h-3.5 fill-current transition-transform group-hover:scale-110"
+                viewBox="0 0 24 24"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>{t.home.watchDetails}</span>
+            </button>
+          )}
 
           <button
             type="button"
-            className="group flex items-center justify-center gap-2 bg-[#141518]/90 hover:bg-[#1a1c20] text-[#f4f4f5] font-medium px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm border border-[#24262b] hover:border-[#4b5563] transition-colors cursor-pointer select-none"
+            onClick={() =>
+              toggleWatchlist({
+                id: movieId,
+                title,
+                overview,
+                release_date: releaseDate,
+                vote_average: rating,
+                poster_path: posterPath,
+                backdrop_path: backdropPath,
+              })
+            }
+            aria-pressed={inWatchlist}
+            className={`group flex items-center justify-center gap-2 font-medium px-4 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm border transition-colors cursor-pointer select-none ${
+              inWatchlist
+                ? "bg-[#e85d3f]/15 hover:bg-[#e85d3f]/25 text-[#f4f4f5] border-[#e85d3f]/60"
+                : "bg-[#141518]/90 hover:bg-[#1a1c20] text-[#f4f4f5] border-[#24262b] hover:border-[#4b5563]"
+            }`}
           >
-            <svg
-              className="w-4 h-4 transition-transform group-hover:scale-110"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            <span>{t.home.addToWatchlist}</span>
+            {inWatchlist ? (
+              <svg
+                className="w-4 h-4 text-[#e85d3f] transition-transform group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-4 h-4 transition-transform group-hover:scale-110"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            )}
+            <span>
+              {inWatchlist
+                ? t.home.inWatchlist || "In Watchlist"
+                : t.home.addToWatchlist}
+            </span>
           </button>
         </div>
       </div>

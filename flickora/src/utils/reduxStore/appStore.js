@@ -4,6 +4,7 @@ import userReducer from "./userSlice"
 import movieReducer from "./moviesSlice"
 import aiReducer from "./aiSlice"
 import userSettingReducer from "./userSettings"
+import watchlistReducer from "./watchlistSlice"
 
 
 export const appStore = configureStore({
@@ -11,6 +12,7 @@ export const appStore = configureStore({
     user: userReducer,
     movies: movieReducer,
     ai: aiReducer,
-    userSetting :userSettingReducer
+    userSetting :userSettingReducer,
+    watchlist: watchlistReducer,
   }
 })

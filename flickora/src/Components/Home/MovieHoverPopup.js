@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import useHoverTrailer from "../../hooks/useHoverTrailer";
+import useWatchlist from "../../hooks/useWatchlist";
 
 const POPUP_WIDTH = 320;
 const POPUP_ESTIMATED_HEIGHT = 310;
@@ -21,6 +22,8 @@ const MovieHoverPopup = ({
 }) => {
   const [muted, setMuted] = useState(true);
   const { trailerKey, loading } = useHoverTrailer(movieId, Boolean(anchorRect));
+  const { isInWatchlist, toggleWatchlist } = useWatchlist();
+  const inWatchlist = isInWatchlist(movieId);
 
   if (!anchorRect || typeof document === "undefined") return null;
 
@@ -136,6 +139,43 @@ const MovieHoverPopup = ({
               <svg className="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleWatchlist({
+                  id: movieId,
+                  title,
+                  overview,
+                  release_date: releaseDate,
+                  vote_average: rating,
+                  poster_path: posterPath,
+                  backdrop_path: backdropPath,
+                });
+              }}
+              aria-label={
+                inWatchlist
+                  ? `Remove ${title || "movie"} from watchlist`
+                  : `Add ${title || "movie"} to watchlist`
+              }
+              aria-pressed={inWatchlist}
+              className={`w-7 h-7 rounded-full border flex items-center justify-center transition ${
+                inWatchlist
+                  ? "bg-[#e85d3f]/20 border-[#e85d3f] text-[#e85d3f] hover:bg-[#e85d3f]/30"
+                  : "bg-white/[0.06] hover:bg-white/[0.15] border-white/25 text-white"
+              }`}
+            >
+              {inWatchlist ? (
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              )}
             </button>
 
             <div className="flex items-center gap-1.5 text-[11px] text-zinc-300 font-medium pl-1">

@@ -123,7 +123,7 @@ const MovieCards = ({
       <>
         <div
           ref={cardRef}
-          className="group w-[200px] sm:w-[250px] md:w-[280px] shrink-0 cursor-pointer"
+          className="group w-[176px] sm:w-[220px] md:w-[248px] shrink-0 cursor-pointer"
           onClick={() => handleClick(movieId)}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
@@ -164,7 +164,7 @@ const MovieCards = ({
     <>
       <div
         ref={cardRef}
-        className="group w-[138px] sm:w-44 md:w-48 shrink-0 cursor-pointer"
+        className="group w-[122px] sm:w-[152px] md:w-[168px] shrink-0 cursor-pointer"
         onClick={() => handleClick(movieId)}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}

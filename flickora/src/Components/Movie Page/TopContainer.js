@@ -46,6 +46,7 @@ const TopContainer = ({ movieId }) => {
     title,
     overview,
     backdrop_path,
+    poster_path,
     release_date,
     vote_average,
   } = movieDetails;
@@ -70,10 +71,13 @@ const TopContainer = ({ movieId }) => {
         <div className="w-full lg:w-[35%] flex flex-col justify-center bg-[#0b0c0e] px-4 sm:px-8 py-5 sm:py-6 lg:py-10">
           <div className="[&>div]:!px-0 [&>div]:!py-0 [&>div]:!h-auto">
             <VideoTitle
+              movieId={id}
               title={title}
               overview={overview}
               releaseDate={release_date}
               rating={vote_average}
+              posterPath={poster_path}
+              backdropPath={backdrop_path}
             />
           </div>
 

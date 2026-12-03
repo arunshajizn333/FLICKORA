@@ -21,6 +21,7 @@ const Header = () => {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const langDropdownRef = useRef(null);
+  const userDropdownRef = useRef(null);
 
   const selectedLanguageObj =
     SUPPORTED_LANGUAGES.find((item) => item.identifier === pageLanguage) ||
@@ -34,10 +35,17 @@ const Header = () => {
       ) {
         setShowLangDropdown(false);
       }
+      if (
+        userDropdownRef.current &&
+        !userDropdownRef.current.contains(event.target)
+      ) {
+        setShowDropdown(false);
+      }
     };
     const handleEscape = (event) => {
       if (event.key === 'Escape') {
         setShowLangDropdown(false);
+        setShowDropdown(false);
       }
     };
 
@@ -56,16 +64,24 @@ const Header = () => {
       setActiveTab('Trending');
     } else if (location.pathname === '/WatchProviders') {
       setActiveTab('Watch Providers');
+    } else if (
+      location.pathname === '/Watchlist' ||
+      (location.pathname === '/Profile' && location.hash === '#watchlist')
+    ) {
+      setActiveTab('My Watchlist');
+    } else if (location.pathname === '/Profile') {
+      setActiveTab('');
     } else if (location.pathname === '/Home') {
       setActiveTab((prev) =>
         prev === 'AI Assistant' ||
         prev === 'Trending' ||
-        prev === 'Watch Providers'
+        prev === 'Watch Providers' ||
+        prev === 'My Watchlist'
           ? 'Home'
           : prev
       );
     }
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
 
   const handleSignOut = () => {
@@ -99,7 +115,7 @@ const Header = () => {
     {
       id: 'My Watchlist',
       name: t.nav.myWatchlist,
-      path: "/Home"
+      path: "/Profile#watchlist"
     },
   ];
 
@@ -296,7 +312,7 @@ const Header = () => {
             </button>
 
             {/* User Profile Avatar with dropdown */}
-            <div className="relative shrink-0">
+            <div className="relative shrink-0" ref={userDropdownRef}>
               <button
                 type="button"
                 onClick={() => setShowDropdown((prev) => !prev)}
@@ -325,8 +341,20 @@ const Header = () => {
 
                   <button
                     type="button"
+                    onClick={() => {
+                      setShowDropdown(false);
+                      setShowMobileMenu(false);
+                      navigate('/Profile');
+                    }}
+                    className="w-full text-left px-4 py-2 text-[#f4f4f5] hover:bg-[#1a1c20] transition-colors cursor-pointer"
+                  >
+                    Profile Page
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={handleSignOut}
-                    className="w-full text-left px-4 py-2 text-[#e85d3f] hover:bg-[#1a1c20] transition-colors"
+                    className="w-full text-left px-4 py-2 text-[#e85d3f] hover:bg-[#1a1c20] transition-colors cursor-pointer"
                   >
                     {t.header.signOut}
                   </button>

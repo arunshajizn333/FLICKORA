@@ -35,7 +35,15 @@ const MainContainer = () => {
     return <MainContainerShimmer />;
   }
 
-  const { id, title, overview, backdrop_path, release_date, vote_average } = data;
+  const {
+    id,
+    title,
+    overview,
+    backdrop_path,
+    poster_path,
+    release_date,
+    vote_average,
+  } = data;
   const totalDots = Math.min(movieList?.length || 4, 4);
   const activeDot = currentIndex % totalDots;
 
@@ -47,10 +55,13 @@ const MainContainer = () => {
         title={title}
       />
       <VideoTitle
+        movieId={id}
         title={title}
         overview={overview}
         releaseDate={release_date}
         rating={vote_average}
+        posterPath={poster_path}
+        backdropPath={backdrop_path}
       />
 
       {/* Left Carousel Arrow */}

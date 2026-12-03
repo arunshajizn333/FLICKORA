@@ -21,7 +21,7 @@ const MovieLists = ({ title, movies, variant = "poster" }) => {
             Explore <span aria-hidden="true">→</span>
           </span>
         )}
-      </div>
+      </div>                 
 
       <div className="flex gap-3.5 sm:gap-4 overflow-x-auto pb-3 scroll-smooth no-scrollbar">
         {movies.map((movie) => (
