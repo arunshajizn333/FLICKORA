@@ -1,8 +1,13 @@
 import React from "react";
 import { useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 import lang from "../../utils/languageConstants";
 
 const VideoTitle = ({ title, overview, releaseDate, rating }) => {
+  const { pathname } = useLocation();
+  const isMoviePage =
+    pathname.toLowerCase().startsWith("/moviedetails/") ||
+    pathname.toLowerCase().startsWith("/moviepage/");
   const movieLogo = useSelector((store) => store.movies?.movieLogo);
   const isLogoLoading = useSelector((store) => store.movies?.isLogoLoading);
   const pageLanguage = useSelector((store) => store.userSetting?.userLanguage || "en");
@@ -15,11 +20,13 @@ const VideoTitle = ({ title, overview, releaseDate, rating }) => {
   return (
     <div className="relative z-10 flex flex-col justify-center items-center text-center sm:items-start sm:text-left h-full px-5 sm:px-14 md:px-16 pt-6 pb-14 sm:py-10 max-w-full select-none">
       <div className="max-w-md lg:max-w-lg flex flex-col items-center sm:items-start">
-        {/* Featured Movie Label (hidden on mobile phones) */}
-        <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141518]/80 border border-[#24262b] text-[11px] uppercase tracking-wider font-medium text-[#9ca3af] mb-3 backdrop-blur-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#e85d3f]" />
-          <span>{t.home.featuredMovie}</span>
-        </div>
+        {/* Featured Movie Label (hidden on mobile phones and on MoviePage) */}
+        {!isMoviePage && (
+          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141518]/80 border border-[#24262b] text-[11px] uppercase tracking-wider font-medium text-[#9ca3af] mb-3 backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e85d3f]" />
+            <span>{t.home.featuredMovie}</span>
+          </div>
+        )}
 
         {/* Shimmer while logo loads -> Official Movie Logo -> Fallback Title Text */}
         {isLogoLoading ? (

@@ -52,8 +52,18 @@ const Header = () => {
   useEffect(() => {
     if (location.pathname === '/AiAssistant') {
       setActiveTab('AI Assistant');
+    } else if (location.pathname === '/Trending') {
+      setActiveTab('Trending');
+    } else if (location.pathname === '/WatchProviders') {
+      setActiveTab('Watch Providers');
     } else if (location.pathname === '/Home') {
-      setActiveTab((prev) => (prev === 'AI Assistant' ? 'Home' : prev));
+      setActiveTab((prev) =>
+        prev === 'AI Assistant' ||
+        prev === 'Trending' ||
+        prev === 'Watch Providers'
+          ? 'Home'
+          : prev
+      );
     }
   }, [location.pathname]);
 
@@ -69,6 +79,16 @@ const Header = () => {
       id: 'Home',
       name: t.nav.home,
       path: "/Home"
+    },
+    {
+      id: 'Trending',
+      name: t.nav.trending || 'Trending',
+      path: "/Trending"
+    },
+    {
+      id: 'Watch Providers',
+      name: t.nav.watchProviders || 'Watch Providers',
+      path: "/WatchProviders"
     },
     {
       id: 'AI Assistant',

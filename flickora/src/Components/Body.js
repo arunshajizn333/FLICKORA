@@ -5,6 +5,8 @@ import SigninupPage from '../pages/SigninupPage';
 import Home from '../pages/Home';
 import AiAssistantPage from './FlickoraGpt/AiAssistantPage';
 import MoviePage from '../pages/MoviePage';
+import TrendingPage from '../pages/TrendingPage';
+import WatchProvidersPage from '../pages/WatchProvidersPage';
 
 const appRouter = createBrowserRouter([
     {
@@ -13,6 +15,8 @@ const appRouter = createBrowserRouter([
       children: [
         { path: '/', element: <SigninupPage /> },
         { path: '/Home', element: <Home /> },
+        { path: '/Trending', element: <TrendingPage /> },
+        { path: '/WatchProviders', element: <WatchProvidersPage /> },
         {path: '/AiAssistant', element: <AiAssistantPage />},
         {path :"/MovieDetails/:id", element: <MoviePage />},
       ],

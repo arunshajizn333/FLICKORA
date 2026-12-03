@@ -1,7 +1,13 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import MovieCards from "./MovieCards";
 
 const MovieLists = ({ title, movies, variant = "poster" }) => {
+  const { pathname } = useLocation();
+  const isMoviePage =
+    pathname.toLowerCase().startsWith("/moviedetails/") ||
+    pathname.toLowerCase().startsWith("/moviepage/");
+
   if (!movies || movies.length === 0) return null;
 
   return (
@@ -10,9 +16,11 @@ const MovieLists = ({ title, movies, variant = "poster" }) => {
         <h2 className="font-cinema text-2xl sm:text-[28px] text-[#f4f4f5] tracking-normal">
           {title}
         </h2>
-        <span className="text-xs text-[#9ca3af] hover:text-[#f4f4f5] transition-colors cursor-pointer">
-          Explore <span aria-hidden="true">→</span>
-        </span>
+        {!isMoviePage && (
+          <span className="text-xs text-[#9ca3af] hover:text-[#f4f4f5] transition-colors cursor-pointer">
+            Explore <span aria-hidden="true">→</span>
+          </span>
+        )}
       </div>
 
       <div className="flex gap-3.5 sm:gap-4 overflow-x-auto pb-3 scroll-smooth no-scrollbar">
@@ -23,6 +31,8 @@ const MovieLists = ({ title, movies, variant = "poster" }) => {
             posterPath={movie.poster_path}
             backdropPath={movie.backdrop_path}
             title={movie.title || movie.original_title}
+            overview={movie.overview}
+            releaseDate={movie.release_date}
             rating={movie.vote_average}
             variant={variant}
           />

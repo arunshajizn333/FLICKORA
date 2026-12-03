@@ -113,28 +113,32 @@ const CastCrew = ({ movieId }) => {
         </div>
 
         <div className="inline-flex rounded-lg bg-white/[0.04] border border-white/10 p-0.5">
-          <button
-            type="button"
-            onClick={() => setActiveTab("cast")}
-            className={`px-3 py-1 rounded-md text-xs font-medium transition ${
-              showingCast
-                ? "bg-purple-600 text-white"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Cast ({topCast.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("crew")}
-            className={`px-3 py-1 rounded-md text-xs font-medium transition ${
-              !showingCast
-                ? "bg-purple-600 text-white"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Key Crew ({keyCrew.length})
-          </button>
+          {topCast.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveTab("cast")}
+              className={`px-3 py-1 rounded-md text-xs font-medium transition ${
+                showingCast
+                  ? "bg-purple-600 text-white"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              Cast ({topCast.length})
+            </button>
+          )}
+          {keyCrew.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveTab("crew")}
+              className={`px-3 py-1 rounded-md text-xs font-medium transition ${
+                !showingCast
+                  ? "bg-purple-600 text-white"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              Key Crew ({keyCrew.length})
+            </button>
+          )}
         </div>
       </div>
 

@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useGetMovieLang from "../../hooks/useGetMovieLang";
 
 const AvailableLanguages = ({ movieId, limit = 9 }) => {
   const [showAll, setShowAll] = useState(false);
   const { movieTranslations: languages, loading, error } = useGetMovieLang(movieId);
+
+  useEffect(() => {
+    setShowAll(false);
+  }, [movieId]);
 
   if (loading) {
     return (

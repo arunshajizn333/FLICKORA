@@ -9,7 +9,7 @@ const Home = () => {
 
   return (
     <div className="flickora-home w-full max-w-[1600px] mx-auto text-[#f4f4f5] overflow-x-clip">
-      <section className="w-full px-2 pt-5 sm:px-6 lg:px-10 pt-0 sm:pt-2">
+      <section className="w-full px-2 sm:px-6 lg:px-10 pt-2 sm:pt-3">
         <MainContainer />
       </section>
 

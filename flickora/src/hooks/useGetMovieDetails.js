@@ -9,6 +9,8 @@ const useGetMovieDetails = (movieId) => {
   useEffect(() => {
     if (!movieId) {
       setMovieDetails(null);
+      setLoading(false);
+      setError(null);
       return;
     }
 
@@ -33,6 +35,7 @@ const useGetMovieDetails = (movieId) => {
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(err.message || "Failed to load movie details");
+          setMovieDetails(null);
         }
       } finally {
         if (!controller.signal.aborted) {
