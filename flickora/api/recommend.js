@@ -21,8 +21,11 @@ const isRateLimited = (uid) => {
 };
 
 const verifyFirebaseToken = async (idToken) => {
-  const apiKey =
-    process.env.FIREBASE_WEB_API_KEY || process.env.REACT_APP_FIREBASE_API_KEY;
+  const apiKey = (
+    process.env.FIREBASE_WEB_API_KEY ||
+    process.env.REACT_APP_FIREBASE_API_KEY ||
+    ""
+  ).trim();
   if (!apiKey) {
     throw new Error("Server Firebase API key is not configured.");
   }
@@ -120,7 +123,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Please enter a movie prompt." });
   }
 
-  const openAiKey = process.env.OPENAI_API_KEY;
+  const openAiKey = (process.env.OPENAI_API_KEY || "").trim();
   if (!openAiKey) {
     return res.status(500).json({ error: "AI service is not configured." });
   }
@@ -148,7 +151,16 @@ User request: ${JSON.stringify(trimmedQuery)}`;
     });
 
     if (!aiRes.ok) {
-      return res.status(502).json({ error: "Upstream AI request failed." });
+      const errText = await aiRes.text().catch(() => "");
+      console.error("OpenAI upstream error:", aiRes.status, errText);
+      return res.status(502).json({
+        error:
+          aiRes.status === 401
+            ? "OpenAI API key is invalid or expired."
+            : aiRes.status === 429
+            ? "OpenAI quota exceeded. Please try again later."
+            : "Upstream AI request failed.",
+      });
     }
 
     const data = await aiRes.json();
@@ -159,7 +171,8 @@ User request: ${JSON.stringify(trimmedQuery)}`;
 
     const titles = parseMovieTitles(outputText);
     return res.status(200).json({ titles });
-  } catch {
+  } catch (err) {
+    console.error("OpenAI proxy error:", err?.message || err);
     return res.status(500).json({ error: "Failed to generate recommendations." });
   }
 }
