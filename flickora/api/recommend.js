@@ -108,20 +108,23 @@ const GEMINI_MODELS = [
   "gemini-1.5-flash",
 ];
 
-const discoverGeminiModel = async (apiKey) => {
+const discoverGeminiModels = async (apiKey) => {
   const res = await fetch(
     "https://generativelanguage.googleapis.com/v1beta/models",
     { headers: { "x-goog-api-key": apiKey } }
   );
-  if (!res.ok) return null;
+  if (!res.ok) return [];
   const data = await res.json();
   const models = Array.isArray(data?.models) ? data.models : [];
   const supported = models.filter((m) =>
     m?.supportedGenerationMethods?.includes("generateContent")
   );
-  const preferred =
-    supported.find((m) => m.name?.includes("flash")) || supported[0];
-  return preferred?.name?.replace(/^models\//, "") || null;
+  const flashModels = supported.filter((m) => m.name?.includes("flash"));
+  const ordered = flashModels.length > 0 ? flashModels : supported;
+  return ordered
+    .map((m) => m.name?.replace(/^models\//, ""))
+    .filter(Boolean)
+    .slice(0, 3);
 };
 
 const callGeminiModel = async (model, prompt, apiKey) => {
@@ -164,20 +167,29 @@ const callGeminiModel = async (model, prompt, apiKey) => {
 
 const getGeminiTitles = async (prompt, apiKey) => {
   let lastError = null;
+  const tried = new Set();
 
   for (const model of GEMINI_MODELS) {
+    tried.add(model);
     try {
       return await callGeminiModel(model, prompt, apiKey);
     } catch (err) {
       lastError = err;
-      if (err?.status === 404) continue;
+      if (err?.status === 404 || err?.status === 503) continue;
       throw err;
     }
   }
 
-  const discovered = await discoverGeminiModel(apiKey);
-  if (discovered) {
-    return await callGeminiModel(discovered, prompt, apiKey);
+  const discovered = await discoverGeminiModels(apiKey);
+  for (const model of discovered) {
+    if (tried.has(model)) continue;
+    try {
+      return await callGeminiModel(model, prompt, apiKey);
+    } catch (err) {
+      lastError = err;
+      if (err?.status === 404 || err?.status === 503) continue;
+      throw err;
+    }
   }
 
   throw lastError || new Error("Gemini request failed.");
