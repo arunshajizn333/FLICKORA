@@ -1,0 +1,165 @@
+const MAX_PROMPT_LENGTH = 300;
+const MAX_TITLES = 5;
+const MAX_TITLE_LENGTH = 100;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 10;
+
+const rateLimitMap = new Map();
+
+const isRateLimited = (uid) => {
+  const now = Date.now();
+  const timestamps = (rateLimitMap.get(uid) || []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
+  );
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    rateLimitMap.set(uid, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateLimitMap.set(uid, timestamps);
+  return false;
+};
+
+const verifyFirebaseToken = async (idToken) => {
+  const apiKey =
+    process.env.FIREBASE_WEB_API_KEY || process.env.REACT_APP_FIREBASE_API_KEY;
+  if (!apiKey) {
+    throw new Error("Server Firebase API key is not configured.");
+  }
+
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(
+      apiKey
+    )}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken }),
+    }
+  );
+
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data?.users?.[0]?.localId || null;
+};
+
+const parseMovieTitles = (rawText) => {
+  if (typeof rawText !== "string") return [];
+  const seen = new Set();
+  const titles = [];
+
+  for (const part of rawText.split(",")) {
+    const cleaned = part.trim().slice(0, MAX_TITLE_LENGTH);
+    if (!cleaned) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    titles.push(cleaned);
+    if (titles.length >= MAX_TITLES) break;
+  }
+
+  return titles;
+};
+
+const ALLOWED_ORIGINS = new Set([
+  "https://flickoraai.web.app",
+  "https://flickoraai.firebaseapp.com",
+  "http://localhost:3000",
+]);
+
+export default async function handler(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const authHeader = req.headers.authorization || "";
+  const idToken = authHeader.startsWith("Bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+
+  if (!idToken) {
+    return res.status(401).json({ error: "Authentication required." });
+  }
+
+  let uid = null;
+  try {
+    uid = await verifyFirebaseToken(idToken);
+  } catch {
+    return res.status(500).json({ error: "Auth verification failed." });
+  }
+
+  if (!uid) {
+    return res.status(401).json({ error: "Invalid or expired session." });
+  }
+
+  if (isRateLimited(uid)) {
+    res.setHeader("Retry-After", "60");
+    return res
+      .status(429)
+      .json({ error: "Too many requests. Please wait a minute and try again." });
+  }
+
+  const rawQuery = req.body?.query;
+  const trimmedQuery =
+    typeof rawQuery === "string" ? rawQuery.trim().slice(0, MAX_PROMPT_LENGTH) : "";
+
+  if (!trimmedQuery) {
+    return res.status(400).json({ error: "Please enter a movie prompt." });
+  }
+
+  const openAiKey = process.env.OPENAI_API_KEY;
+  if (!openAiKey) {
+    return res.status(500).json({ error: "AI service is not configured." });
+  }
+
+  const prompt = `You are Flickora's movie recommendation engine.
+Recommend exactly 5 distinct, real movies that best match the user's request.
+Consider the mood, genre, language, or similarity to a movie they mention.
+Return only the 5 movie titles on one line, separated by a comma and a space.
+Do not include numbering, years, explanations, or introductory text.
+User request: ${JSON.stringify(trimmedQuery)}`;
+
+  try {
+    const aiRes = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${openAiKey}`,
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        input: prompt,
+        max_output_tokens: 120,
+        store: false,
+      }),
+    });
+
+    if (!aiRes.ok) {
+      return res.status(502).json({ error: "Upstream AI request failed." });
+    }
+
+    const data = await aiRes.json();
+    const outputText =
+      data?.output_text ||
+      data?.output?.[0]?.content?.[0]?.text ||
+      "";
+
+    const titles = parseMovieTitles(outputText);
+    return res.status(200).json({ titles });
+  } catch {
+    return res.status(500).json({ error: "Failed to generate recommendations." });
+  }
+}
