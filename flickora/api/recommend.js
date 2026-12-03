@@ -116,23 +116,20 @@ const discoverGeminiModels = async (apiKey) => {
   if (!res.ok) return [];
   const data = await res.json();
   const models = Array.isArray(data?.models) ? data.models : [];
-  const supported = models.filter((m) =>
-    m?.supportedGenerationMethods?.includes("generateContent")
+  const supported = models.filter(
+    (m) =>
+      m?.supportedGenerationMethods?.includes("generateContent") &&
+      !/image|tts|audio|video|robotics|embedding/i.test(m?.name || "")
   );
   const flashModels = supported.filter((m) => m.name?.includes("flash"));
   const ordered = flashModels.length > 0 ? flashModels : supported;
   return ordered
     .map((m) => m.name?.replace(/^models\//, ""))
     .filter(Boolean)
-    .slice(0, 3);
+    .slice(0, 4);
 };
 
 const callGeminiModel = async (model, prompt, apiKey) => {
-  const generationConfig = { maxOutputTokens: 200 };
-  if (model.includes("2.5")) {
-    generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  }
-
   const aiRes = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
@@ -143,7 +140,7 @@ const callGeminiModel = async (model, prompt, apiKey) => {
       },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig,
+        generationConfig: { maxOutputTokens: 400 },
       }),
     }
   );
@@ -172,10 +169,13 @@ const getGeminiTitles = async (prompt, apiKey) => {
   for (const model of GEMINI_MODELS) {
     tried.add(model);
     try {
-      return await callGeminiModel(model, prompt, apiKey);
+      const titles = await callGeminiModel(model, prompt, apiKey);
+      if (titles.length > 0) return titles;
     } catch (err) {
       lastError = err;
-      if (err?.status === 404 || err?.status === 503) continue;
+      if (err?.status === 404 || err?.status === 503 || err?.status === 400) {
+        continue;
+      }
       throw err;
     }
   }
@@ -184,10 +184,13 @@ const getGeminiTitles = async (prompt, apiKey) => {
   for (const model of discovered) {
     if (tried.has(model)) continue;
     try {
-      return await callGeminiModel(model, prompt, apiKey);
+      const titles = await callGeminiModel(model, prompt, apiKey);
+      if (titles.length > 0) return titles;
     } catch (err) {
       lastError = err;
-      if (err?.status === 404 || err?.status === 503) continue;
+      if (err?.status === 404 || err?.status === 503 || err?.status === 400) {
+        continue;
+      }
       throw err;
     }
   }
