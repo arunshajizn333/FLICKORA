@@ -11,7 +11,7 @@ const RouteErrorBoundary = () => {
         !
       </div>
       <div className="space-y-1.5 max-w-md">
-        <h1 className="font-cinema text-2xl sm:text-3xl text-white">
+        <h1 className="font-semibold text-2xl sm:text-3xl text-white">
           Something went wrong
         </h1>
         <p className="text-xs sm:text-sm text-[#9ca3af]">

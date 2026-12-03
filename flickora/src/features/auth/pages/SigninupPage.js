@@ -28,7 +28,7 @@ const SigninupPage = () => {
     <div className="relative min-h-[calc(100vh-76px)] w-full flex items-center justify-center bg-[#0b0e14] px-4 py-12 sm:py-16">
       <div className="relative z-10 w-full max-w-[420px] bg-[#131720] border border-[#1e2430] rounded-xl p-5 sm:p-8 shadow-2xl">
         <div className="mb-7">
-          <h1 className="font-cinema text-3xl sm:text-4xl text-[#f1f5f9] tracking-normal">
+          <h1 className="font-semibold text-3xl sm:text-4xl text-[#f1f5f9] tracking-normal">
             {authMode === "Sign Up" ? t.createAccountTitle : t.signInTitle}
           </h1>
           <p className="text-xs sm:text-sm text-[#94a3b8] mt-1.5">

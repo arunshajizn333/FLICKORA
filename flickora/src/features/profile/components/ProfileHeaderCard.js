@@ -60,7 +60,7 @@ const ProfileHeaderCard = () => {
             <span className="w-1.5 h-1.5 rounded-full bg-[#e85d3f]" />
             <span>Account Profile</span>
           </div>
-          <h1 className="font-cinema text-2xl sm:text-3xl text-white truncate">
+          <h1 className="font-semibold text-2xl sm:text-3xl text-white truncate">
             {user?.displayName || t.header.user}
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 break-all">

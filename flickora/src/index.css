@@ -4,14 +4,11 @@
 
 @layer base {
   body {
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    @apply font-sans;
   }
 }
 
 @layer utilities {
-  .font-cinema {
-    font-family: 'Instrument Serif', Georgia, serif;
-  }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

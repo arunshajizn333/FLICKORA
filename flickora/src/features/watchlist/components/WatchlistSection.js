@@ -19,7 +19,7 @@ const WatchlistSection = ({ sectionRef }) => {
       <div className="rounded-xl bg-[#0e1118]/90 border border-white/10 px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h2 className="font-cinema text-2xl sm:text-3xl text-white tracking-normal">
+            <h2 className="font-semibold text-2xl sm:text-3xl text-white tracking-normal">
               {t.nav.myWatchlist}
             </h2>
             {!loading && (

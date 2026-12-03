@@ -49,7 +49,7 @@ const VideoTitle = ({
             className="max-h-14 sm:max-h-20 md:max-h-24 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[340px] object-contain object-center sm:object-left drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] transition-opacity duration-500"
           />
         ) : (
-          <h1 className="font-cinema text-2xl sm:text-4xl md:text-5xl text-[#f4f4f5] leading-tight">
+          <h1 className="font-semibold text-2xl sm:text-4xl md:text-5xl text-[#f4f4f5] leading-tight">
             {title}
           </h1>
         )}

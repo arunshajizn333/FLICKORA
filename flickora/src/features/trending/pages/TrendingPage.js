@@ -33,7 +33,7 @@ const TrendingPage = () => {
         {/* Page Header + Controls */}
         <section className="rounded-xl bg-[#0e1118]/90 border border-white/10 px-4 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="font-cinema text-3xl sm:text-4xl text-white tracking-normal">
+            <h1 className="font-semibold text-3xl sm:text-4xl text-white tracking-normal">
               Trending
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -127,7 +127,7 @@ const TrendingPage = () => {
               trendingPeople.length > 0 && (
                 <section className="w-full rounded-xl bg-[#0e1118]/90 border border-white/10 px-4 py-4 sm:px-5 sm:py-5">
                   <div className="flex items-baseline justify-between gap-3 mb-4">
-                    <h2 className="font-cinema text-2xl sm:text-[28px] text-[#f4f4f5] tracking-normal">
+                    <h2 className="font-semibold text-2xl sm:text-[28px] text-[#f4f4f5] tracking-normal">
                       Trending People
                     </h2>
                     <span className="text-xs text-zinc-400">

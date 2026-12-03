@@ -46,7 +46,7 @@ const WatchProvidersPage = () => {
         <section className="rounded-xl bg-[#0e1118]/90 border border-white/10 px-4 py-4 sm:px-6 sm:py-5 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
-              <h1 className="font-cinema text-3xl sm:text-4xl text-white tracking-normal">
+              <h1 className="font-semibold text-3xl sm:text-4xl text-white tracking-normal">
                 Watch Providers
               </h1>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">

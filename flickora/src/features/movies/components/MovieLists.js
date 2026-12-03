@@ -13,7 +13,7 @@ const MovieLists = ({ title, movies, variant = "poster" }) => {
   return (
     <section className="space-y-3.5">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="font-cinema text-2xl sm:text-[28px] text-[#f4f4f5] tracking-normal">
+        <h2 className="font-semibold text-2xl sm:text-[28px] text-[#f4f4f5] tracking-normal">
           {title}
         </h2>
         {!isMoviePage && (

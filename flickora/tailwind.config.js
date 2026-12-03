@@ -5,6 +5,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Arial', 'Helvetica', 'sans-serif'],
+      },
       colors: {
         'flickora-dark': '#0a0a1a',
         'flickora-card': '#0f0f1e',

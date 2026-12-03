@@ -73,7 +73,7 @@ const Footer = () => {
           )}
 
           <div className={user ? "col-span-2 md:col-span-1" : ""}>
-            <h4 className="font-cinema text-lg text-[#f4f4f5] tracking-normal mb-2">
+            <h4 className="font-semibold text-lg text-[#f4f4f5] tracking-normal mb-2">
               Flickora <span className="text-[#e85d3f]">AI</span>
             </h4>
             <p className="text-xs text-[#9ca3af] leading-relaxed mb-4">

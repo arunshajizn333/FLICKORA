@@ -46,7 +46,7 @@ const ProviderDirectoryGrid = ({ title, subtitle, providers }) => {
     <section className="w-full rounded-xl bg-[#0e1118]/90 border border-white/10 px-4 py-4 sm:px-5 sm:py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
         <div>
-          <h2 className="font-cinema text-2xl sm:text-[28px] text-white tracking-normal">
+          <h2 className="font-semibold text-2xl sm:text-[28px] text-white tracking-normal">
             {title}
           </h2>
           {subtitle && (
