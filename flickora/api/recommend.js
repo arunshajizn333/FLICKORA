@@ -101,37 +101,54 @@ const getOpenAiTitles = async (prompt, apiKey) => {
   return parseMovieTitles(outputText);
 };
 
-const getGeminiTitles = async (prompt, apiKey) => {
-  const aiRes = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          maxOutputTokens: 200,
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-    }
-  );
+const GEMINI_MODELS = [
+  "gemini-2.0-flash",
+  "gemini-2.5-flash",
+  "gemini-1.5-flash-latest",
+];
 
-  if (!aiRes.ok) {
-    const error = new Error("Gemini request failed.");
-    error.status = aiRes.status;
-    throw error;
+const getGeminiTitles = async (prompt, apiKey) => {
+  let lastError = null;
+
+  for (const model of GEMINI_MODELS) {
+    const generationConfig = { maxOutputTokens: 200 };
+    if (model.includes("2.5")) {
+      generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    }
+
+    const aiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig,
+        }),
+      }
+    );
+
+    if (!aiRes.ok) {
+      const error = new Error(`Gemini (${model}) request failed.`);
+      error.status = aiRes.status;
+      lastError = error;
+      if (aiRes.status === 404) continue;
+      throw error;
+    }
+
+    const data = await aiRes.json();
+    const outputText =
+      data?.candidates?.[0]?.content?.parts
+        ?.map((part) => part?.text || "")
+        .join(" ") || "";
+
+    return parseMovieTitles(outputText);
   }
 
-  const data = await aiRes.json();
-  const outputText =
-    data?.candidates?.[0]?.content?.parts
-      ?.map((part) => part?.text || "")
-      .join(" ") || "";
-
-  return parseMovieTitles(outputText);
+  throw lastError || new Error("Gemini request failed.");
 };
 
 export default async function handler(req, res) {
@@ -187,8 +204,12 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Please enter a movie prompt." });
   }
 
-  const openAiKey = (process.env.OPENAI_API_KEY || "").trim();
   const geminiKey = (process.env.GEMINI_API_KEY || "").trim();
+  const openAiKey = (process.env.OPENAI_API_KEY || "").trim();
+  const configuredProvider = (process.env.AI_PROVIDER || "gemini")
+    .trim()
+    .toLowerCase();
+  const primaryProvider = configuredProvider === "openai" ? "openai" : "gemini";
   if (!openAiKey && !geminiKey) {
     return res.status(500).json({ error: "AI service is not configured." });
   }
@@ -206,32 +227,26 @@ User request: ${JSON.stringify(trimmedQuery)}`;
     gemini: geminiKey ? "pending" : "missing_key",
   };
 
-  if (openAiKey) {
-    try {
-      const titles = await getOpenAiTitles(prompt, openAiKey);
-      if (titles.length > 0) {
-        return res.status(200).json({ titles, provider: "openai" });
-      }
-      providerStatus.openai = "empty";
-      console.warn("OpenAI returned empty titles; falling back to Gemini.");
-    } catch (err) {
-      lastError = err;
-      providerStatus.openai = err?.status || "error";
-      console.error("OpenAI failed, falling back to Gemini:", err?.status || err?.message);
-    }
-  }
+  const providers = primaryProvider === "gemini"
+    ? ["gemini", "openai"]
+    : ["openai", "gemini"];
 
-  if (geminiKey) {
+  for (const provider of providers) {
+    const apiKey = provider === "gemini" ? geminiKey : openAiKey;
+    if (!apiKey) continue;
+
     try {
-      const titles = await getGeminiTitles(prompt, geminiKey);
+      const titles = provider === "gemini"
+        ? await getGeminiTitles(prompt, apiKey)
+        : await getOpenAiTitles(prompt, apiKey);
       if (titles.length > 0) {
-        return res.status(200).json({ titles, provider: "gemini" });
+        return res.status(200).json({ titles, provider });
       }
-      providerStatus.gemini = "empty";
+      providerStatus[provider] = "empty";
     } catch (err) {
       lastError = err;
-      providerStatus.gemini = err?.status || "error";
-      console.error("Gemini fallback failed:", err?.status || err?.message);
+      providerStatus[provider] = err?.status || "error";
+      console.error(`${provider} recommendation request failed:`, err?.status || err?.message);
     }
   }
 
