@@ -181,3 +181,5 @@ firebase deploy
 ```
 
 > **Note:** Make sure `api/recommend.js` is deployed to a serverless runtime (such as Vercel) and `REACT_APP_AI_PROXY_URL` points to that endpoint if hosted separately from Firebase Hosting.
+
+Don't forget
